@@ -7,11 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.13.1](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.13.1) - 2026-11-27
+
 ### Fixed
 
 - Error hint message is now different if the user is trying to release a questionnaire with a serie without short label
 
-## [3.13.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.12.0) - 2026-11-27
+## [3.13.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.13.0) - 2026-11-27
 
 ### Changed
 
