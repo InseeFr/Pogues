@@ -4,7 +4,8 @@
   "id": "ID",
   "noVersions": "Aucune sauvegarde disponible",
   "oldVersions": "{{count}} sauvegardes plus anciennes",
-  "questionnaireIsReadonly": "Cette sauvegarde du questionnaire est en lecture seule.",
+  "questionnaireCannotEdit": "Vous n'avez pas les droits nécessaires pour modifier ce questionnaire.",
+  "versionIsReadonly": "Cette version du questionnaire est en lecture seule.",
   "restore": {
     "label": "Restaurer",
     "dialogConfirm": "Une nouvelle sauvegarde va être créée avec ces données.",

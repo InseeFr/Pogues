@@ -1,6 +1,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { questionnaireDetailsQueryOptions } from '@/api/questionnaireDetails'
 import {
   pendingReleasesQueryOptions,
@@ -12,6 +14,7 @@ import ErrorComponent from '@/components/layout/ErrorComponent'
 import CreateRelease from '@/components/release/create/CreateRelease'
 import CreateReleaseLayout from '@/components/release/create/CreateReleaseLayout'
 import { hasReleaseForVersion } from '@/components/release/overview/utils/utils'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 
 export const Route = createFileRoute(
   '/_layout/questionnaire/$questionnaireId/_layout-q/releases/new',
@@ -50,6 +53,8 @@ function RouteComponent() {
   const { data: latestVersion } = useSuspenseQuery(
     latestVersionQueryOptions(questionnaireId),
   )
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   const latestVersionId = latestVersion?.id
   const isPublishDisabled = hasReleaseForVersion(
@@ -59,7 +64,7 @@ function RouteComponent() {
   )
 
   return (
-    <CreateReleaseLayout>
+    <CreateReleaseLayout isReadonly={isReadonly}>
       <CreateRelease
         questionnaireId={questionnaireId}
         targetModes={Array.from(

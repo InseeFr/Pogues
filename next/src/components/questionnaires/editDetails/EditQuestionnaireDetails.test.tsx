@@ -244,26 +244,6 @@ describe('EditQuestionnaireDetails', () => {
     })
   })
 
-  it('renders read-only details without form actions', async () => {
-    await renderWithRouter(
-      <EditQuestionnaireDetails
-        questionnaireId="q123"
-        questionnaireDetails={questionnaireDetails}
-        series={series}
-        readOnly
-      />,
-    )
-
-    expect(
-      screen.getByRole('textbox', { name: /questionnaire title/i }),
-    ).toHaveValue('[mn] absolute cinema')
-    expect(screen.queryByTestId('form-submit-button')).not.toBeInTheDocument()
-    expect(
-      screen.queryByRole('button', { name: /cancel/i }),
-    ).not.toBeInTheDocument()
-    expect(mockPutQuestionnaireDetail).not.toHaveBeenCalled()
-  })
-
   it('navigates back to the questionnaire when cancel is clicked', async () => {
     await renderWithRouter(
       <EditQuestionnaireDetails

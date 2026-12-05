@@ -4,13 +4,17 @@ import ContentWrapper from '@/components/layout/ContentWrapper'
 
 type Props = {
   children: React.ReactNode
+  isReadonly?: boolean
 }
 
-export default function CreateReleaseLayout({ children }: Readonly<Props>) {
+export default function CreateReleaseLayout({
+  children,
+  isReadonly,
+}: Readonly<Props>) {
   const { t } = useTranslation()
 
   return (
-    <ContentWrapper title={t('release.create.title')}>
+    <ContentWrapper title={t('release.create.title')} isReadonly={isReadonly}>
       {children}
     </ContentWrapper>
   )

@@ -17,6 +17,9 @@ describe('ReadonlyWarning', () => {
       />,
     )
 
+    expect(
+      getByText('This version of the questionnaire is read-only.'),
+    ).toBeInTheDocument()
     expect(getByRole('button', { name: /Restore/i })).toBeInTheDocument()
 
     const scope = nock('https://mock-api')
@@ -35,8 +38,13 @@ describe('ReadonlyWarning', () => {
   })
 
   it('do not display restore button when a version is not provided', async () => {
-    const { queryByRole } = await renderWithRouter(<ReadonlyWarning />)
+    const { getByText, queryByRole } = await renderWithRouter(
+      <ReadonlyWarning />,
+    )
 
+    expect(
+      getByText('You do not have permission to edit this questionnaire.'),
+    ).toBeInTheDocument()
     expect(queryByRole('button', { name: /Restore/i })).toBeNull()
   })
 })

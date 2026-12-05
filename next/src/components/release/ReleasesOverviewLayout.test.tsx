@@ -34,13 +34,19 @@ vi.mock('@/components/ui/Breadcrumb', () => ({
   default: () => null,
 }))
 
+vi.mock('@/components/layout/ReadonlyWarning', () => ({
+  default: () => <div>Readonly questionnaire</div>,
+}))
+
 function renderLayout({
   isPublishDisabled = false,
-}: { isPublishDisabled?: boolean } = {}) {
+  isReadonly = false,
+}: { isPublishDisabled?: boolean; isReadonly?: boolean } = {}) {
   return renderWithI18n(
     <ReleasesOverviewLayout
       questionnaireId="quest-123"
       isPublishDisabled={isPublishDisabled}
+      isReadonly={isReadonly}
     >
       <p>child content</p>
     </ReleasesOverviewLayout>,
@@ -59,6 +65,12 @@ describe('ReleaseOverviewLayout', () => {
     const { getByText } = renderLayout()
 
     expect(getByText('child content')).toBeInTheDocument()
+  })
+
+  it('hides the create button when readonly', () => {
+    const { queryByText } = renderLayout({ isReadonly: true })
+
+    expect(queryByText('Create a release')).not.toBeInTheDocument()
   })
 
   it('renders create button with correct link', () => {

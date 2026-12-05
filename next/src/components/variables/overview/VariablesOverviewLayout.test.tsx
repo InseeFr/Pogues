@@ -5,7 +5,7 @@ import VariablesOverviewLayout from './VariablesOverviewLayout'
 describe('VariablesOverviewLayout', () => {
   it('displays title and children', async () => {
     const { getByRole, getByText } = await renderWithRouter(
-      <VariablesOverviewLayout questionnaireId="q-id">
+      <VariablesOverviewLayout questionnaireId="q-id" isReadonly={false}>
         Hello world
       </VariablesOverviewLayout>,
     )

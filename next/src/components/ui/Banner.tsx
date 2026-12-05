@@ -1,4 +1,4 @@
-import { ComponentType } from 'react'
+import { ComponentType, ReactNode } from 'react'
 
 import ErrorIcon from '@/components/ui/icons/ErrorIcon'
 import InfoIcon from '@/components/ui/icons/InfoIcon'
@@ -51,6 +51,7 @@ interface BannerProps {
   type?: BannerStyle
   details?: BannerDetail[]
   ariaLabel?: string
+  actionComponent?: ReactNode
 }
 
 /** Display a information banner (info, warning or error). */
@@ -59,6 +60,7 @@ export default function Banner({
   type = BannerStyle.Info,
   details,
   ariaLabel,
+  actionComponent,
 }: Readonly<BannerProps>) {
   const { className, iconClassName, role, Icon } = BANNER_STYLE_CONFIGS[type]
 
@@ -66,10 +68,10 @@ export default function Banner({
     <div
       role={role}
       aria-label={ariaLabel}
-      className={`${className} rounded px-4 py-3 flex items-start`}
+      className={`${className} rounded px-4 py-3 flex items-center`}
     >
       <Icon className={`w-6 h-6 mr-3 mt-0.5 flex-shrink-0 ${iconClassName}`} />
-      <div>
+      <div className="flex-1">
         <h4 className="text-base font-semibold">{message}</h4>
         {details && details.length > 0 && (
           <ul className="list-disc pl-5 mt-1">
@@ -79,6 +81,9 @@ export default function Banner({
           </ul>
         )}
       </div>
+      {actionComponent && (
+        <div className="ml-4 flex-shrink-0 self-center">{actionComponent}</div>
+      )}
     </div>
   )
 }

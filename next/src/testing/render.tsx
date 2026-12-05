@@ -3,6 +3,8 @@ import { RouterProvider } from '@tanstack/react-router'
 import { render, waitFor } from '@testing-library/react'
 import { I18nextProvider } from 'react-i18next'
 
+import { QuestionnairePermissionProvider } from '@/context/QuestionnairePermissionProvider'
+import type { QuestionnairePermissions } from '@/context/QuestionnairePermissionProvider'
 import i18n from '@/lib/i18n'
 
 import { router } from './router/__mocks__'
@@ -21,6 +23,20 @@ export const renderWithRouter = async (component: React.ReactElement) => {
         </QueryClientProvider>
       </I18nextProvider>,
     ),
+  )
+}
+
+export const renderWithQuestionnairePermissions = async (
+  component: React.ReactElement,
+  permissions: QuestionnairePermissions = { WRITE: true },
+) => {
+  return renderWithRouter(
+    <QuestionnairePermissionProvider
+      questionnaireId="q-id"
+      permissions={permissions}
+    >
+      {component}
+    </QuestionnairePermissionProvider>,
   )
 }
 

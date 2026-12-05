@@ -31,7 +31,10 @@ function RouteComponent() {
   const { userStamp, series, stamps } = Route.useLoaderData()
   return (
     <>
-      <ContentHeader title={t('questionnaire.create.title')} />
+      <ContentHeader
+        title={t('questionnaire.create.title')}
+        isReadonly={false}
+      />
       <ContentMain>
         <CreateQuestionnaire
           userStamp={userStamp}

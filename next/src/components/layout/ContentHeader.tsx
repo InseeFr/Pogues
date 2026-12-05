@@ -29,7 +29,7 @@ export type Props = {
  */
 export default function ContentHeader({
   action,
-  isReadonly = false,
+  isReadonly = true,
   questionnaireId,
   title,
   versionId,

@@ -1,7 +1,7 @@
 import { ErrorComponent, createFileRoute } from '@tanstack/react-router'
-import { useTranslation } from 'react-i18next'
 
 import ContentHeader from '@/components/layout/ContentHeader'
+import ReadonlyWarning from '@/components/layout/ReadonlyWarning'
 import { LegacyComponent } from '@/components/legacy'
 
 /**
@@ -21,18 +21,15 @@ export const Route = createFileRoute(
 })
 
 function RouteComponent() {
-  const { t } = useTranslation()
   const { questionnaireId, versionId } = Route.useParams()
 
   return (
     <>
-      <ContentHeader
-        isReadonly
+      <ReadonlyWarning
         questionnaireId={questionnaireId}
-        title={t('questionnaire.title')}
         versionId={versionId}
       />
-      <LegacyComponent />
+      <LegacyComponent isReadonly />
     </>
   )
 }

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 
 import Banner, { BannerStyle } from './Banner'
 
@@ -9,6 +10,25 @@ describe('Banner', () => {
     expect(
       screen.getByRole('heading', { name: 'My message' }),
     ).toBeInTheDocument()
+  })
+
+  it('renders and triggers the provided action', async () => {
+    const user = userEvent.setup()
+    const onAction = vi.fn()
+
+    render(
+      <Banner
+        message="My message"
+        actionComponent={<button onClick={onAction}>Retry</button>}
+      />,
+    )
+
+    const actionButton = screen.getByRole('button', { name: 'Retry' })
+    expect(actionButton).toBeInTheDocument()
+
+    await user.click(actionButton)
+
+    expect(onAction).toHaveBeenCalledOnce()
   })
 
   it('uses the status role and info styles by default', () => {

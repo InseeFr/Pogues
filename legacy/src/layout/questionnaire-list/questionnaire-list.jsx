@@ -8,7 +8,7 @@ import { getStampFromEmail } from '@/utils/utils';
 
 import { getStampsList } from '../../api/questionnaires';
 import { domSelectorForModal } from '../../constants/dom-constants';
-import { COMPONENT_TYPE, TCM_SERIE_ID } from '../../constants/pogues-constants';
+import { COMPONENT_TYPE } from '../../constants/pogues-constants';
 import { formatDate, getState } from '../../utils/component/component-utils';
 import { getWeight } from '../../utils/component/generic-input-utils';
 import Dictionary from '../../utils/dictionary/dictionary';
@@ -45,6 +45,8 @@ const QuestionnaireList = ({
   const { getAccessToken, decodedIdToken } = useContext(AuthContext);
   const stamp =
     decodedIdToken.timbre ?? getStampFromEmail(decodedIdToken.email);
+
+  const tcmSerieId = import.meta.env.VITE_DEFAULT_TCM_ID ?? 'pogues_TCM';
 
   let actionLabel = Dictionary.duplicate;
   if (isComposition) actionLabel = Dictionary.add;
@@ -132,12 +134,13 @@ const QuestionnaireList = ({
       getAccessToken().then((token) =>
         loadQuestionnaireList(
           isTcm ? null : selectedStamp,
-          isTcm ? TCM_SERIE_ID : null,
+          isTcm ? tcmSerieId : null,
           token,
         ).then(() => setLoading(false)),
       );
     else deleteQuestionnaireList();
   }, [
+    tcmSerieId,
     selectedStamp,
     getAccessToken,
     loadQuestionnaireList,

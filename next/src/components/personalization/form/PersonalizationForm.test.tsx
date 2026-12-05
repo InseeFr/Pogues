@@ -7,7 +7,7 @@ import {
   SurveyContextEnum,
   SurveyContextValueEnum,
 } from '@/models/personalizationQuestionnaire'
-import { renderWithRouter } from '@/testing/render'
+import { renderWithQuestionnairePermissions } from '@/testing/render'
 
 import PersonalizationForm from './PersonalizationForm'
 
@@ -76,7 +76,7 @@ describe('PersonalizationForm', () => {
   })
 
   it('renders context select and file upload button', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <PersonalizationForm
         questionnaireId="1"
         questionnaire={baseQuestionnaire}
@@ -93,7 +93,7 @@ describe('PersonalizationForm', () => {
   })
 
   it('does not show error component initially', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <PersonalizationForm
         questionnaireId="1"
         questionnaire={baseQuestionnaire}
@@ -106,7 +106,7 @@ describe('PersonalizationForm', () => {
   })
 
   it('disables validate button if no file is uploaded', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <PersonalizationForm
         questionnaireId="1"
         questionnaire={{ ...baseQuestionnaire, interrogationData: undefined }}
@@ -135,7 +135,7 @@ describe('PersonalizationForm', () => {
       },
     }
 
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <PersonalizationForm
         questionnaireId="1"
         questionnaire={baseQuestionnaire}
@@ -155,7 +155,7 @@ describe('PersonalizationForm', () => {
       { id: '2', name: 'Panda' },
     ]
 
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <PersonalizationForm
         questionnaireId="1"
         questionnaire={baseQuestionnaire}
@@ -179,7 +179,7 @@ describe('PersonalizationForm', () => {
     )
     mockJsonFile.text = () =>
       Promise.resolve(JSON.stringify({ id: '1', name: 'Teemo' }))
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <PersonalizationForm
         questionnaireId="1"
         questionnaire={baseQuestionnaire}
@@ -208,7 +208,7 @@ describe('PersonalizationForm', () => {
   })
 
   it('handle context change', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <PersonalizationForm
         questionnaireId="1"
         questionnaire={baseQuestionnaire}

@@ -5,10 +5,10 @@ import {
   QUESTIONNAIRE_TYPE,
   TargetMode,
 } from '../../constants/pogues-constants';
+import { useQuestionnaireReadonly } from '../../context/useQuestionnaireReadonly';
 import GenericOption from '../../forms/controls/generic-option';
 import ListCheckboxes from '../../forms/controls/list-checkboxes';
 import ListRadios from '../../forms/controls/list-radios';
-import { useReadonly } from '../../hooks/useReadonly';
 import Dictionary from '../../utils/dictionary/dictionary';
 import { updateNameField } from '../../utils/utils';
 import { AssociatedFields } from '../associated-fields';
@@ -18,7 +18,7 @@ const { XPATH, VTL } = FORMULA_LANGUAGE;
 
 // Component
 function QuestionnaireNewEdit({ handleSubmit, submitting, form, onCancel }) {
-  const isReadonly = useReadonly();
+  const isReadonly = useQuestionnaireReadonly();
 
   return (
     <div className="widget-questionnaire-new-edit">

@@ -8,6 +8,7 @@ import {
 } from './models/poguesModel'
 import {
   getQuestionnaire,
+  getQuestionnairePermissions,
   getQuestionnaires,
   getQuestionnairesByStampOrSeries,
   putQuestionnaire,
@@ -33,6 +34,10 @@ const questionnaire = {
   codesLists: [],
   formulasLanguage: FormulasLanguages.VTL,
   scopes: new Map(),
+}
+
+const questionnairePermissions = {
+  WRITE: false,
 }
 
 it('Get questionnaires works', async () => {
@@ -78,6 +83,15 @@ it('Get questionnaire works', async () => {
 
   const res = await getQuestionnaire('id')
   expect(res).toEqual(questionnaire)
+})
+
+it('Get questionnaire permissions works', async () => {
+  nock('https://mock-api')
+    .get('/questionnaires/id/permissions')
+    .reply(200, questionnairePermissions)
+
+  const res = await getQuestionnairePermissions('id')
+  expect(res).toEqual(questionnairePermissions)
 })
 
 it('Put questionnaire works', async () => {

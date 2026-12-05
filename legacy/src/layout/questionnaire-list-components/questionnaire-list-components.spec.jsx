@@ -7,8 +7,8 @@ import QuestionnaireListComponents from './questionnaire-list-components';
 
 vi.mock('@/auth/context');
 
-vi.mock('../../hooks/useReadonly', () => ({
-  useReadonly: vi.fn(() => false),
+vi.mock('../../context/useQuestionnaireReadonly', () => ({
+  useQuestionnaireReadonly: vi.fn(() => false),
 }));
 
 vi.mock('react-modal', () => ({

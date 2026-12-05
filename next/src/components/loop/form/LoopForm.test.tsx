@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import { type InitialLoopMember, LoopMemberType } from '@/models/loops'
-import { renderWithRouter } from '@/testing/render'
+import { renderWithQuestionnairePermissions } from '@/testing/render'
 
 import LoopForm from './LoopForm'
 import { type FormValues } from './schema'
@@ -39,7 +39,7 @@ async function selectOption(combobox: HTMLElement, name: string) {
 
 describe('LoopForm members', () => {
   it('requires an initial member to choose the final member and clears it when the initial member changes', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <LoopForm
         questionnaireId="q1"
         scopes={new Map()}
@@ -66,7 +66,7 @@ describe('LoopForm members', () => {
   })
 
   it('requires both members to submit', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <LoopForm
         questionnaireId="q1"
         scopes={new Map()}
@@ -105,7 +105,7 @@ describe('LoopForm occurrences', () => {
     const user = userEvent.setup()
     const submitFn = vi.fn()
 
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <LoopForm
         questionnaireId="q1"
         scopes={new Map([['scope1', 'Scope One']])}
@@ -141,7 +141,7 @@ describe('LoopForm occurrences', () => {
   })
 
   it('restores the length kind when the scope is removed', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <LoopForm
         questionnaireId="q1"
         scopes={new Map([['scope1', 'Scope One']])}
@@ -175,7 +175,7 @@ describe('LoopForm occurrences', () => {
     const user = userEvent.setup()
     const submitFn = vi.fn()
 
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <LoopForm
         questionnaireId="q1"
         scopes={new Map([['scope1', 'Scope One']])}
@@ -228,7 +228,7 @@ describe('LoopForm occurrences', () => {
   it('displays all occurrences on a single page by default', async () => {
     const user = userEvent.setup()
 
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <LoopForm
         questionnaireId="q1"
         scopes={new Map()}
@@ -264,7 +264,7 @@ describe('LoopForm occurrences', () => {
       const user = userEvent.setup()
       const submitFn = vi.fn()
 
-      await renderWithRouter(
+      await renderWithQuestionnairePermissions(
         <LoopForm
           questionnaireId="q1"
           scopes={new Map()}
@@ -322,7 +322,7 @@ describe('LoopForm occurrences', () => {
 
 describe('LoopForm version', () => {
   it('is readonly when the loop comes from a version', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <LoopForm
         questionnaireId="q1"
         scopes={new Map()}
@@ -351,7 +351,7 @@ describe('LoopForm version', () => {
     }
     expect(screen.getByTestId('form-submit-button')).toBeDisabled()
     expect(
-      screen.getByText('This save of the survey is on readonly.'),
+      screen.getByText('This version of the questionnaire is read-only.'),
     ).toBeInTheDocument()
   })
 })

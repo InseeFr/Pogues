@@ -2,7 +2,7 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { ParseResult } from 'papaparse'
 
-import { useEffect } from 'react'
+import { useContext, useEffect } from 'react'
 
 import {
   basePersonalizationQueryOptions,
@@ -12,6 +12,7 @@ import {
 import ErrorComponent from '@/components/layout/ErrorComponent'
 import PersonalizationOverview from '@/components/personalization/overview/PersonalizationOverview'
 import PersonalizationOverviewLayout from '@/components/personalization/overview/PersonalizationOverviewLayout'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 import { InterrogationModeDataResponse } from '@/models/personalizationQuestionnaire'
 
 /**
@@ -22,9 +23,9 @@ export const Route = createFileRoute(
 )({
   component: RouteComponent,
   errorComponent: ({ error }) => (
-    <PersonalizationOverviewLayout>
+    <CustomLayout>
       <CustomErrorComponent error={error} />
-    </PersonalizationOverviewLayout>
+    </CustomLayout>
   ),
   loader: async ({ context: { queryClient }, params: { questionnaireId } }) => {
     queryClient.invalidateQueries({
@@ -42,6 +43,8 @@ export const Route = createFileRoute(
 function RouteComponent() {
   const questionnaireId = Route.useParams().questionnaireId
   const navigate = useNavigate()
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   const { data: questionnaire } = useSuspenseQuery(
     personalizationFromPoguesQueryOptions(questionnaireId),
@@ -70,12 +73,13 @@ function RouteComponent() {
   }
 
   return (
-    <PersonalizationOverviewLayout>
+    <PersonalizationOverviewLayout isReadonly={isReadonly}>
       <PersonalizationOverview
         questionnaireId={questionnaireId}
         data={questionnaire}
         fileData={fileData}
         interrogationData={interrogationData || null}
+        isReadonly={isReadonly}
       />
     </PersonalizationOverviewLayout>
   )
@@ -97,4 +101,14 @@ function CustomErrorComponent({ error }: Readonly<{ error: Error }>) {
   }, [error, navigate, questionnaireId])
 
   return <ErrorComponent error={error} />
+}
+
+function CustomLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { permissions } = useContext(QuestionnairePermissionContext)
+
+  return (
+    <PersonalizationOverviewLayout isReadonly={!permissions.WRITE}>
+      {children}
+    </PersonalizationOverviewLayout>
+  )
 }

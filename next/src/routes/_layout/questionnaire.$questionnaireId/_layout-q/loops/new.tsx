@@ -1,11 +1,14 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { loopMembersQueryOptions } from '@/api/loops'
 import { scopesQueryOptions } from '@/api/scopes'
 import ErrorComponent from '@/components/layout/ErrorComponent'
 import CreateLoop from '@/components/loop/create/CreateLoop'
 import CreateLoopLayout from '@/components/loop/create/CreateLoopLayout'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 
 /**
  * Page for creating a loop in a questionnaire.
@@ -39,8 +42,11 @@ function RouteComponent() {
     loopMembersQueryOptions(questionnaireId),
   )
 
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
+
   return (
-    <CreateLoopLayout>
+    <CreateLoopLayout isReadonly={isReadonly}>
       <CreateLoop
         questionnaireId={questionnaireId}
         scopes={scopes}

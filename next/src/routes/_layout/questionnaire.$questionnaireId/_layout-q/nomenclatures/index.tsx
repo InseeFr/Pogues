@@ -1,10 +1,13 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { nomenclaturesQueryOptions } from '@/api/nomenclatures'
 import ErrorComponent from '@/components/layout/ErrorComponent'
 import NomenclaturesOverview from '@/components/nomenclatures/NomenclatureOverview'
 import NomenclatureOverviewLayout from '@/components/nomenclatures/NomenclatureOverviewLayout'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 import { type Nomenclature } from '@/models/nomenclature'
 
 /**
@@ -16,9 +19,9 @@ export const Route = createFileRoute(
 )({
   component: RouteComponent,
   errorComponent: ({ error }) => (
-    <NomenclatureOverviewLayout>
+    <CustomLayout>
       <ErrorComponent error={error} />
-    </NomenclatureOverviewLayout>
+    </CustomLayout>
   ),
   loader: async ({ context: { queryClient }, params: { questionnaireId } }) =>
     queryClient.ensureQueryData(nomenclaturesQueryOptions(questionnaireId)),
@@ -29,10 +32,21 @@ function RouteComponent() {
   const { data }: { data: Nomenclature[] } = useSuspenseQuery(
     nomenclaturesQueryOptions(questionnaireId),
   )
+  const { permissions } = useContext(QuestionnairePermissionContext)
 
   return (
-    <NomenclatureOverviewLayout>
+    <NomenclatureOverviewLayout isReadonly={!permissions.WRITE}>
       <NomenclaturesOverview nomenclatures={data} />
+    </NomenclatureOverviewLayout>
+  )
+}
+
+function CustomLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { permissions } = useContext(QuestionnairePermissionContext)
+
+  return (
+    <NomenclatureOverviewLayout isReadonly={!permissions.WRITE}>
+      {children}
     </NomenclatureOverviewLayout>
   )
 }

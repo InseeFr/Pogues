@@ -4,7 +4,8 @@
   "id": "ID",
   "noVersions": "No saves were found",
   "oldVersions": "{{count}} older versions",
-  "questionnaireIsReadonly": "This save of the survey is on readonly.",
+  "questionnaireCannotEdit": "You do not have permission to edit this questionnaire.",
+  "versionIsReadonly": "This version of the questionnaire is read-only.",
   "restore": {
     "label": "Restore",
     "dialogConfirm": "A new save will be created with this save data.",

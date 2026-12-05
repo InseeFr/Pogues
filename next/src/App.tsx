@@ -1,5 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { RouterProvider, createRouter } from '@tanstack/react-router'
+import {
+  RouterProvider,
+  createRouter,
+  useMatches,
+} from '@tanstack/react-router'
 
 import { useUser } from '@/hooks/useUser'
 import i18next from '@/lib/i18n'
@@ -26,13 +30,7 @@ const router = createRouter({
   // This will ensure that the loader is always called when the route is preloaded or visited
   defaultPreloadStaleTime: 0,
   context: { queryClient, t: i18next.t, user: undefined },
-  defaultNotFoundComponent: () => (
-    <Layout>
-      <ErrorComponent
-        error={{ statusCode: 404, message: 'Not found', name: '' }}
-      />
-    </Layout>
-  ),
+  defaultNotFoundComponent: DefaultNotFoundComponent,
   defaultPendingComponent: WaitingComponent,
 })
 
@@ -45,6 +43,22 @@ declare module '@tanstack/react-router' {
 
 export default function App() {
   return <InnerApp />
+}
+
+function DefaultNotFoundComponent() {
+  const matches = useMatches()
+  const hasAppLayout = matches.some((match) => match.routeId === '/_layout')
+  const error = { statusCode: 404, message: 'Not found', name: '' }
+
+  if (hasAppLayout) {
+    return <ErrorComponent error={error} />
+  }
+
+  return (
+    <Layout>
+      <ErrorComponent error={error} />
+    </Layout>
+  )
 }
 
 function InnerApp() {

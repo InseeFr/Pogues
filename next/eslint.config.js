@@ -29,4 +29,12 @@ export default tseslint.config(
       ],
     },
   },
+  // Needed for dynamic permission handling
+  // TODO: find an alternative ?
+  {
+    files: ['**/src/routes/**/*.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 )

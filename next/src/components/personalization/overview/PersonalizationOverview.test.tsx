@@ -129,6 +129,7 @@ describe('PersonalizationOverview', () => {
         data={mockData}
         fileData={mockCsvData}
         interrogationData={null}
+        isReadonly={false}
       />,
     )
 
@@ -141,6 +142,21 @@ describe('PersonalizationOverview', () => {
     await waitFor(() => {
       expect(deleteQuestionnaireData).toHaveBeenCalledWith(mockData.id)
     })
+  })
+
+  it('does not allow editing or deleting when readonly', async () => {
+    const { queryByText } = await renderWithRouter(
+      <PersonalizationsOverview
+        questionnaireId={questionnaireId}
+        data={mockData}
+        fileData={mockCsvData}
+        interrogationData={null}
+        isReadonly
+      />,
+    )
+
+    expect(queryByText('Edit')).not.toBeInTheDocument()
+    expect(queryByText('Delete')).not.toBeInTheDocument()
   })
 
   it('should successfully download when blob has data', async () => {

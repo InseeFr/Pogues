@@ -29,6 +29,7 @@ interface PersonalizationOverviewProps {
   data: PersonalizationQuestionnaire
   fileData: ParseResult<unknown> | string
   interrogationData: InterrogationModeDataResponse | null
+  isReadonly?: boolean
 }
 
 /** Display the personalization windows */
@@ -37,6 +38,7 @@ export default function PersonalizationOverview({
   data,
   fileData = '',
   interrogationData,
+  isReadonly = true,
 }: Readonly<PersonalizationOverviewProps>) {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -114,19 +116,23 @@ export default function PersonalizationOverview({
           >
             {t('personalization.overview.existingFileData')}
           </Button>
-          <ButtonLink
-            to="/questionnaire/$questionnaireId/personalization/$publicEnemyId"
-            params={{ questionnaireId, publicEnemyId: data.poguesId }}
-          >
-            {t('common.edit')}
-          </ButtonLink>
-          <DeleteButton
-            title={t('personalization.overview.deleteDialogTitle', {
-              label: data.label,
-            })}
-            body={t('personalization.overview.deleteDialogConfirm')}
-            onConfirm={onDelete}
-          />
+          {isReadonly ? null : (
+            <>
+              <ButtonLink
+                to="/questionnaire/$questionnaireId/personalization/$publicEnemyId"
+                params={{ questionnaireId, publicEnemyId: data.poguesId }}
+              >
+                {t('common.edit')}
+              </ButtonLink>
+              <DeleteButton
+                title={t('personalization.overview.deleteDialogTitle', {
+                  label: data.label,
+                })}
+                body={t('personalization.overview.deleteDialogConfirm')}
+                onConfirm={onDelete}
+              />
+            </>
+          )}
         </div>
         {typeof fileData !== 'string' && 'data' in fileData ? (
           <CsvViewerTable parsedCsv={fileData} />

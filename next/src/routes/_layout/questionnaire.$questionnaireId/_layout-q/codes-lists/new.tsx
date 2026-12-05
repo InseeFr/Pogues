@@ -1,11 +1,14 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { questionnaireQueryOptions } from '@/api/questionnaires'
 import { variablesQueryOptions } from '@/api/variables'
 import CreateCodesList from '@/components/codesLists/create/CreateCodesList'
 import CreateCodesListLayout from '@/components/codesLists/create/CreateCodesListLayout'
 import ErrorComponent from '@/components/layout/ErrorComponent'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 
 /**
  * Page that allow to create a new code list.
@@ -37,9 +40,11 @@ function RouteComponent() {
   const { data: variables } = useSuspenseQuery(
     variablesQueryOptions(questionnaireId),
   )
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   return (
-    <CreateCodesListLayout>
+    <CreateCodesListLayout isReadonly={isReadonly}>
       <CreateCodesList
         questionnaireId={questionnaireId}
         formulasLanguage={formulasLanguage}

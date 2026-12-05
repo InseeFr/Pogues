@@ -1,6 +1,8 @@
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
+import { useContext } from 'react'
+
 import Button, { ButtonSize } from '@/components/ui/Button'
 import DashboardIcon from '@/components/ui/icons/DashboardIcon'
 import DetailsIcon from '@/components/ui/icons/DetailsIcon'
@@ -12,6 +14,7 @@ import ListIcon from '@/components/ui/icons/ListIcon'
 import NomenclatureAltIcon from '@/components/ui/icons/NomenclatureAltIcon'
 import PersonalizeIcon from '@/components/ui/icons/PersonalizeIcon'
 import VariableIcon from '@/components/ui/icons/VariableIcon'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 import { useAltIcon } from '@/hooks/useAltIcon'
 
 import ProtocolesIcon from '../ui/icons/ProtocolesIcon'
@@ -30,6 +33,7 @@ export default function QuestionnaireSidebar() {
   const { t } = useTranslation()
   const { questionnaireId, versionId } = useParams({ strict: false })
   const navigate = useNavigate()
+  const { permissions } = useContext(QuestionnairePermissionContext)
 
   const { showAltIcon, handleClick: handleAltIconClick } = useAltIcon()
 
@@ -168,6 +172,7 @@ export default function QuestionnaireSidebar() {
           label={t('history.title')}
           Icon={HistoryIcon}
           path="/questionnaire/$questionnaireId/versions"
+          isDisabled={!permissions.WRITE}
           questionnaireId={questionnaireId}
         />
         <SidebarItem

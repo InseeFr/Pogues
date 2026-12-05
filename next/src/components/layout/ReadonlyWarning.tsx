@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 
 import { restoreVersion } from '@/api/versions'
+import Banner, { BannerStyle } from '@/components/ui/Banner'
 import { ButtonSize } from '@/components/ui/Button'
 import DialogButton from '@/components/ui/DialogButton'
 
@@ -65,21 +66,26 @@ export default function ReadonlyWarning({
   }
 
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="grid grid-cols-[1fr_auto] items-center p-3 border-primary border rounded shadow m-3 bg-default"
-    >
-      <div>{t('history.questionnaireIsReadonly')}</div>
-      {versionId ? (
-        <DialogButton
-          body={t('history.restore.dialogConfirm')}
-          buttonSize={ButtonSize.sm}
-          label={t('history.restore.label')}
-          onValidate={onRestore}
-          title={t('history.restore.dialogTitle')}
-        />
-      ) : null}
+    <div role="status" aria-live="polite" className="p-3 mt-3 mx-3">
+      <Banner
+        actionComponent={
+          versionId ? (
+            <DialogButton
+              body={t('history.restore.dialogConfirm')}
+              buttonSize={ButtonSize.sm}
+              label={t('history.restore.label')}
+              onValidate={onRestore}
+              title={t('history.restore.dialogTitle')}
+            />
+          ) : null
+        }
+        message={
+          versionId
+            ? t('history.versionIsReadonly')
+            : t('history.questionnaireCannotEdit')
+        }
+        type={BannerStyle.Info}
+      />
     </div>
   )
 }

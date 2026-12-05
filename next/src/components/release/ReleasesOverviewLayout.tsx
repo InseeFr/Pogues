@@ -10,6 +10,7 @@ import ButtonLink from '../ui/ButtonLink'
 type Props = {
   children: React.ReactNode
   questionnaireId?: string
+  isReadonly?: boolean
   /** Set to true when a release already exists for the latest version, blocking publication. */
   isPublishDisabled: boolean
 }
@@ -19,6 +20,7 @@ export default function ReleaseOverviewLayout({
   children,
   questionnaireId = '',
   isPublishDisabled,
+  isReadonly = true,
 }: Readonly<Props>) {
   const { t } = useTranslation()
 
@@ -36,14 +38,18 @@ export default function ReleaseOverviewLayout({
     <>
       <ContentWrapper
         action={
-          <ButtonLink
-            to="/questionnaire/$questionnaireId/releases/new"
-            params={{ questionnaireId }}
-            onClick={handlePublishClick}
-          >
-            {t('release.create')}
-          </ButtonLink>
+          isReadonly ? undefined : (
+            <ButtonLink
+              to="/questionnaire/$questionnaireId/releases/new"
+              params={{ questionnaireId }}
+              onClick={handlePublishClick}
+            >
+              {t('release.create')}
+            </ButtonLink>
+          )
         }
+        isReadonly={isReadonly}
+        questionnaireId={questionnaireId}
         title={t('release.title')}
       >
         {children}

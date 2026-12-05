@@ -1,6 +1,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import {
   personalizationFileQueryOptions,
   personalizationFromPoguesQueryOptions,
@@ -8,6 +10,7 @@ import {
 import ErrorComponent from '@/components/layout/ErrorComponent'
 import EditPersonalization from '@/components/personalization/form/edit/EditPersonalization'
 import EditPersonalizationLayout from '@/components/personalization/form/edit/EditPersonalizationLayout'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 
 /**
  * Page that allow to edit survey unit dataset.
@@ -43,9 +46,11 @@ function RouteComponent() {
   const { data: fileData } = useSuspenseQuery(
     personalizationFileQueryOptions(publicEnemyId),
   )
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   return (
-    <EditPersonalizationLayout>
+    <EditPersonalizationLayout isReadonly={isReadonly}>
       <EditPersonalization
         data={questionnaire}
         questionnaireId={questionnaireId}

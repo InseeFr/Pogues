@@ -12,7 +12,7 @@ type Props = {
 /** Display questionnaire details. */
 export default function DetailsOverviewLayout({
   children,
-  isReadonly = false,
+  isReadonly = true,
   questionnaireId,
   versionId,
 }: Readonly<Props>) {

@@ -8,7 +8,7 @@ import { AuthContext } from '@/auth/context';
 
 import { domSelectorForModal } from '../../constants/dom-constants';
 import { COMPONENT_TYPE } from '../../constants/pogues-constants';
-import { useReadonly } from '../../hooks/useReadonly';
+import { useQuestionnaireReadonly } from '../../context/useQuestionnaireReadonly';
 import Dictionary from '../../utils/dictionary/dictionary';
 import { isNextLoopPageEnabled, useNextPages } from '../../utils/next-pages';
 import { VisualizeDropdown } from '../../widgets/visualize-dropdown';
@@ -114,7 +114,7 @@ function GenericInput({
   const { getAccessToken } = useContext(AuthContext);
   const { navigateToNewLoopPage } = useNextPages();
 
-  const isReadonly = useReadonly();
+  const isReadonly = useQuestionnaireReadonly();
 
   const handleOpenNewComponent = (componentType) => {
     setShowNewComponentModal(true);

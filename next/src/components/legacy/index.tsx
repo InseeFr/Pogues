@@ -27,7 +27,9 @@ const LegacyMain = lazy(async () => {
 })
 
 /** Federated legacy editor. In Vite DEV the remote is stubbed → redirect to details. */
-export const LegacyComponent = () => {
+export const LegacyComponent = ({
+  isReadonly = false,
+}: Readonly<{ isReadonly?: boolean }>) => {
   const [isDirtyState, setIsDirtyState] = useState<boolean>(false)
 
   const { decodedIdToken } = useOidc()
@@ -41,10 +43,15 @@ export const LegacyComponent = () => {
 
   const myComponent = useMemo(
     () =>
-      legacyApp(setIsDirtyState, decodedIdToken, (path: string) => {
-        navigate({ to: path })
-      }),
-    [setIsDirtyState, decodedIdToken, navigate],
+      legacyApp(
+        setIsDirtyState,
+        decodedIdToken,
+        (path: string) => {
+          navigate({ to: path })
+        },
+        isReadonly,
+      ),
+    [setIsDirtyState, decodedIdToken, navigate, isReadonly],
   )
 
   return (
@@ -70,6 +77,7 @@ function legacyApp(
   setIsDirtyState: Dispatch<SetStateAction<boolean>>,
   decodedIdToken: DecodedIdTokenType,
   navigateToNext: (path: string) => void,
+  isReadonly: boolean,
 ) {
   return (
     <ErrorBoundary FallbackComponent={PageError}>
@@ -79,6 +87,7 @@ function legacyApp(
           getAccessToken={getAccessToken}
           decodedIdToken={decodedIdToken}
           navigateToNext={navigateToNext}
+          isReadonly={isReadonly}
         />
       </Suspense>
     </ErrorBoundary>

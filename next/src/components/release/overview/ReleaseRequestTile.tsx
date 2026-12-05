@@ -46,9 +46,11 @@ function getStatusDescription(statusDescription: string, t: TFunction): string {
 export function ReleaseRequestTile({
   request,
   onDelete,
+  isReadonly = true,
 }: Readonly<{
   request: ReleaseRequest
   onDelete: (releaseRequestId: number) => void
+  isReadonly?: boolean
 }>) {
   const { t } = useTranslation()
   const [isExpanded, setIsExpanded] = useState(false)
@@ -175,7 +177,7 @@ export function ReleaseRequestTile({
             )}
           </div>
           <div className="flex flex-col items-end gap-2">
-            {isFailedOrCompleted(request.status) && (
+            {!isReadonly && isFailedOrCompleted(request.status) && (
               <ButtonIcon
                 className="col-start-4 h-12"
                 Icon={DeleteIcon}

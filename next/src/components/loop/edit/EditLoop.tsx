@@ -1,11 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
+import { useContext } from 'react'
+
 import { deleteLoop, loopsKeys, postLoop } from '@/api/loops'
 import { questionnairesKeys } from '@/api/questionnaires'
 import { scopesKeys } from '@/api/scopes'
 import { variablesKeys } from '@/api/variables'
 import FormComponent from '@/components/ui/form/FormComponent'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext'
 import { useDeleteMutation } from '@/hooks/form/useDeleteMutation'
 import { useFormCancel } from '@/hooks/form/useFormCancel'
 import { useFormSubmit } from '@/hooks/form/useFormSubmit'
@@ -48,9 +51,12 @@ export default function EditLoop({
 
   // The loop cannot be deleted while other loops use it as reference.
   const hasRelatedLoops = relatedLoopNames.length > 0
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   const getDeleteDisabledReason = (): string | undefined => {
-    if (versionId) return t('history.questionnaireIsReadonly')
+    if (versionId) return t('history.versionIsReadonly')
+    if (isReadonly) return t('history.questionnaireCannotEdit')
     if (hasRelatedLoops) {
       return t('loop.delete.disabled.usedByLoops', {
         loops: relatedLoopNames.join(', '),

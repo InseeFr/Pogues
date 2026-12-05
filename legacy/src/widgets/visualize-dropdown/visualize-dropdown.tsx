@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { VisualizationKind } from '@/api/visualize';
 import { AuthContext } from '@/auth/context';
 import { domSelectorForModal } from '@/constants/dom-constants';
-import { useReadonly } from '@/hooks/useReadonly';
+import { useQuestionnaireReadonly } from '@/context/useQuestionnaireReadonly';
 import Dictionary from '@/utils/dictionary/dictionary';
 
 import { useClickAway } from './hooks/useClickAway';
@@ -68,7 +68,7 @@ export default function VisualizeDropdown({
   const [allowDuplicateVariablesModal, setAllowDuplicateVariablesModal] =
     useState<boolean>(false);
 
-  const isReadonly = useReadonly();
+  const isReadonly = useQuestionnaireReadonly();
 
   const wrapperRef = useRef(null);
 

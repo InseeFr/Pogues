@@ -16,7 +16,7 @@ describe('MultimodeOverviewVersionLayout', () => {
     expect(getByText('Mode-change rules')).toBeInTheDocument()
     expect(getByText('Hello world')).toBeInTheDocument()
     expect(
-      getByText('This save of the survey is on readonly.'),
+      getByText('This version of the questionnaire is read-only.'),
     ).toBeInTheDocument()
   })
 })

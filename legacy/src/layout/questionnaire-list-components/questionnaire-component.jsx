@@ -8,8 +8,8 @@ import { Link } from 'react-router-dom';
 
 import { domSelectorForModal } from '../../constants/dom-constants';
 import { COMPONENT_TYPE } from '../../constants/pogues-constants';
+import { useQuestionnaireReadonly } from '../../context/useQuestionnaireReadonly';
 import { markdownVtlToString } from '../../forms/controls/rich-textarea';
-import { useReadonly } from '../../hooks/useReadonly';
 import { PropType } from '../../utils/component/component-dragndrop';
 import {
   calculateMargin,
@@ -55,7 +55,7 @@ const QuestionnaireComponent = (rawProps) => {
 
   const myRef = useRef(null);
 
-  const isReadonly = useReadonly();
+  const isReadonly = useQuestionnaireReadonly();
 
   const [{ isOver, draggedItem, canDrop }, drop] = useDrop({
     accept: PropType,
@@ -149,168 +149,164 @@ const QuestionnaireComponent = (rawProps) => {
       ref={isReadonly ? undefined : (node) => drag(drop(node))}
     >
       <div
+        className={ClassSet({
+          'questionnaire-element': true,
+          selected: selected,
+          'questionnaire-sequence': component.type === SEQUENCE,
+          'questionnaire-subsequence': component.type === SUBSEQUENCE,
+          'questionnaire-question': component.type === QUESTION,
+          'questionnaire-external-element': component.type === EXTERNAL_ELEMENT,
+          'questionnaire-roundabout': component.type === ROUNDABOUT,
+        })}
+        ref={myRef}
+      >
+        <div
+          role="presentation"
+          onClick={() => setSelectedComponentId(component.id)}
           className={ClassSet({
-            'questionnaire-element': true,
-            selected: selected,
-            'questionnaire-sequence': component.type === SEQUENCE,
-            'questionnaire-subsequence': component.type === SUBSEQUENCE,
-            'questionnaire-question': component.type === QUESTION,
-            'questionnaire-external-element':
-              component.type === EXTERNAL_ELEMENT,
-            'questionnaire-roundabout': component.type === ROUNDABOUT,
+            'questionnaire-element-info': true,
+            over: isOver,
+            'question-filter':
+              component.type === QUESTION &&
+              (componentFiltersInitial?.length > 0 ||
+                componentFiltersFinal?.length > 0),
           })}
-          ref={myRef}
         >
-          <div
-            role="presentation"
-            onClick={() => setSelectedComponentId(component.id)}
-            className={ClassSet({
-              'questionnaire-element-info': true,
-              over: isOver,
-              'question-filter':
-                component.type === QUESTION &&
-                (componentFiltersInitial?.length > 0 ||
-                  componentFiltersFinal?.length > 0),
-            })}
-          >
-            <div className="questionnaire-element-name">{component.name}</div>
-            <div className="questionnaire-element-body">
-              <div className="questionnaire-elements">
-                <div className="questionnaire-element-label">
-                  {component.type === QUESTION ? (
-                    <span
-                      dangerouslySetInnerHTML={{
-                        __html: markdownVtlToString(component.label),
-                      }}
-                    />
-                  ) : (
-                    component.label
-                  )}
-                </div>
-                {componentFiltersInitial?.length > 0 &&
-                  componentFiltersInitial.map((filter) => {
-                    return (
-                      <div
-                        key={`${filter.id}-if`}
-                        className="questionnaire-element-filter"
-                      >
-                        <button
-                          onClick={() => handleEditFilterComponent(filter.id)}
-                          className="btn-white-filter"
-                        >
-                          {`${Dictionary.If} ${filter?.filter}`}
-                        </button>
-                      </div>
-                    );
-                  })}
-                {componentFiltersFinal?.length > 0 &&
-                  componentFiltersFinal.map((filter) => {
-                    return (
-                      <div
-                        key={`${filter.id}-endif`}
-                        className="questionnaire-element-filter"
-                      >
-                        <button
-                          disabled={isReadonly}
-                          onClick={() => handleEditFilterComponent(filter.id)}
-                          className="btn-white-filter"
-                        >
-                          {`${Dictionary.EndIf} ${filter?.filter}`}
-                        </button>
-                      </div>
-                    );
-                  })}
-                {selected && component.type === EXTERNAL_ELEMENT && (
-                  <div className="questionnaire-element-actions">
-                    <Link
-                      className="btn-yellow"
-                      to={`/questionnaire/${component.id}`}
-                      target="_blank"
+          <div className="questionnaire-element-name">{component.name}</div>
+          <div className="questionnaire-element-body">
+            <div className="questionnaire-elements">
+              <div className="questionnaire-element-label">
+                {component.type === QUESTION ? (
+                  <span
+                    dangerouslySetInnerHTML={{
+                      __html: markdownVtlToString(component.label),
+                    }}
+                  />
+                ) : (
+                  component.label
+                )}
+              </div>
+              {componentFiltersInitial?.length > 0 &&
+                componentFiltersInitial.map((filter) => {
+                  return (
+                    <div
+                      key={`${filter.id}-if`}
+                      className="questionnaire-element-filter"
                     >
-                      {Dictionary.openQuestionnaire}
-                    </Link>
+                      <button
+                        onClick={() => handleEditFilterComponent(filter.id)}
+                        className="btn-white-filter"
+                      >
+                        {`${Dictionary.If} ${filter?.filter}`}
+                      </button>
+                    </div>
+                  );
+                })}
+              {componentFiltersFinal?.length > 0 &&
+                componentFiltersFinal.map((filter) => {
+                  return (
+                    <div
+                      key={`${filter.id}-endif`}
+                      className="questionnaire-element-filter"
+                    >
+                      <button
+                        disabled={isReadonly}
+                        onClick={() => handleEditFilterComponent(filter.id)}
+                        className="btn-white-filter"
+                      >
+                        {`${Dictionary.EndIf} ${filter?.filter}`}
+                      </button>
+                    </div>
+                  );
+                })}
+              {selected && component.type === EXTERNAL_ELEMENT && (
+                <div className="questionnaire-element-actions">
+                  <Link
+                    className="btn-yellow"
+                    to={`/questionnaire/${component.id}`}
+                    target="_blank"
+                  >
+                    {Dictionary.openQuestionnaire}
+                  </Link>
+                  <button
+                    disabled={isReadonly}
+                    className="btn-yellow"
+                    onClick={handleDeleteQuestionnaireRef}
+                  >
+                    {Dictionary.remove}
+                    <span className="glyphicon glyphicon-trash" />
+                  </button>
+                </div>
+              )}
+              {selected && component.type !== EXTERNAL_ELEMENT && (
+                <div className="questionnaire-element-actions">
+                  <button className="btn-yellow" onClick={handleEditComponent}>
+                    {Dictionary.showDetail}
+                  </button>
+                  {component.type === QUESTION && (
                     <button
                       disabled={isReadonly}
                       className="btn-yellow"
-                      onClick={handleDeleteQuestionnaireRef}
+                      onClick={handleDuplicateComponent}
                     >
-                      {Dictionary.remove}
-                      <span className="glyphicon glyphicon-trash" />
+                      {Dictionary.duplicate}
+                      <span className="glyphicon glyphicon-duplicate" />
                     </button>
-                  </div>
-                )}
-                {selected && component.type !== EXTERNAL_ELEMENT && (
-                  <div className="questionnaire-element-actions">
-                    <button
-                      className="btn-yellow"
-                      onClick={handleEditComponent}
-                    >
-                      {Dictionary.showDetail}
-                    </button>
-                    {component.type === QUESTION && (
-                      <button
-                        disabled={isReadonly}
-                        className="btn-yellow"
-                        onClick={handleDuplicateComponent}
-                      >
-                        {Dictionary.duplicate}
-                        <span className="glyphicon glyphicon-duplicate" />
-                      </button>
-                    )}
-                    <VisualizeDropdown componentId={component.id} />
-                    <button
-                      className="btn-yellow"
-                      disabled={
-                        isReadonly ||
-                        (component.weight === 0 && component.type === SEQUENCE)
-                      }
-                      onClick={handleDeleteComponent}
-                    >
-                      {Dictionary.remove}
-                      <span className="glyphicon glyphicon-trash" />
-                    </button>
-                  </div>
-                )}
-              </div>
-              {integrityErrors.length > 0 && (
-                <div className="questionnaire-element-errors">
-                  <ul>
-                    {integrityErrors.map((e, index) => (
-                      <li key={index}>{e}</li>
-                    ))}
-                  </ul>
+                  )}
+                  <VisualizeDropdown componentId={component.id} />
+                  <button
+                    className="btn-yellow"
+                    disabled={
+                      isReadonly ||
+                      (component.weight === 0 && component.type === SEQUENCE)
+                    }
+                    onClick={handleDeleteComponent}
+                  >
+                    {Dictionary.remove}
+                    <span className="glyphicon glyphicon-trash" />
+                  </button>
                 </div>
               )}
             </div>
+            {integrityErrors.length > 0 && (
+              <div className="questionnaire-element-errors">
+                <ul>
+                  {integrityErrors.map((e, index) => (
+                    <li key={index}>{e}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
-          {dropZone}
-          {children}
         </div>
-        <ReactModal
-          parentSelector={domSelectorForModal}
-          ariaHideApp={false}
-          shouldCloseOnOverlayClick={false}
-          isOpen={showComponentModal}
-          onRequestClose={handleCloseComponentDetail}
-          contentLabel={componentHeader}
-        >
-          <div className="popup">
-            <div className="popup-header">
-              <h3>{componentHeader}</h3>
-              <button type="button" onClick={handleCloseComponentDetail}>
-                <span>X</span>
-              </button>
-            </div>
-            <div className="popup-body">
-              <ComponentEdit
-                onCancel={handleCloseComponentDetail}
-                onSuccess={handleCloseComponentDetail}
-                deleteComponent={(id) => handleDeleteComponent1(id)}
-              />
-            </div>
-          </div>
-        </ReactModal>
+        {dropZone}
+        {children}
       </div>
+      <ReactModal
+        parentSelector={domSelectorForModal}
+        ariaHideApp={false}
+        shouldCloseOnOverlayClick={false}
+        isOpen={showComponentModal}
+        onRequestClose={handleCloseComponentDetail}
+        contentLabel={componentHeader}
+      >
+        <div className="popup">
+          <div className="popup-header">
+            <h3>{componentHeader}</h3>
+            <button type="button" onClick={handleCloseComponentDetail}>
+              <span>X</span>
+            </button>
+          </div>
+          <div className="popup-body">
+            <ComponentEdit
+              onCancel={handleCloseComponentDetail}
+              onSuccess={handleCloseComponentDetail}
+              deleteComponent={(id) => handleDeleteComponent1(id)}
+            />
+          </div>
+        </div>
+      </ReactModal>
+    </div>
   );
 };
 

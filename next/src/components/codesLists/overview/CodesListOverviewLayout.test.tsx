@@ -5,7 +5,7 @@ import CodesListOverviewLayout from './CodesListOverviewLayout'
 describe('CodesListOverviewLayout', () => {
   it('displays title, children and create code list button', async () => {
     const { getByRole, getByText } = await renderWithRouter(
-      <CodesListOverviewLayout questionnaireId="q-id">
+      <CodesListOverviewLayout questionnaireId="q-id" isReadonly={false}>
         Hello world
       </CodesListOverviewLayout>,
     )

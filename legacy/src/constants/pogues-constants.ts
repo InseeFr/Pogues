@@ -300,5 +300,3 @@ export const FORMULA_LANGUAGE = {
   XPATH: 'XPATH',
   VTL: 'VTL',
 };
-
-export const TCM_SERIE_ID = 'pogues_TCM';

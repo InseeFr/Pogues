@@ -1,10 +1,13 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { codesListsQueryOptions } from '@/api/codesLists'
 import CodesListOverviewLayout from '@/components/codesLists/overview/CodesListOverviewLayout'
 import CodesListsOverview from '@/components/codesLists/overview/CodesListsOverview'
 import ErrorComponent from '@/components/layout/ErrorComponent'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 
 /**
  * Main code lists page where we display the various codes lists related to our
@@ -28,12 +31,15 @@ function RouteComponent() {
   const { data: codesLists } = useSuspenseQuery(
     codesListsQueryOptions(questionnaireId),
   )
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   return (
     <CustomLayout>
       <CodesListsOverview
         questionnaireId={questionnaireId}
         codesLists={codesLists}
+        readonly={isReadonly}
       />
     </CustomLayout>
   )
@@ -41,9 +47,12 @@ function RouteComponent() {
 
 function CustomLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { questionnaireId } = Route.useParams()
-
+  const { permissions } = useContext(QuestionnairePermissionContext)
   return (
-    <CodesListOverviewLayout questionnaireId={questionnaireId}>
+    <CodesListOverviewLayout
+      questionnaireId={questionnaireId}
+      isReadonly={!permissions.WRITE}
+    >
       {children}
     </CodesListOverviewLayout>
   )

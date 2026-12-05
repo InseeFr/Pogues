@@ -1,12 +1,15 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { codesListFromIdQueryOptions } from '@/api/codesLists'
 import { questionnaireQueryOptions } from '@/api/questionnaires'
 import { variablesQueryOptions } from '@/api/variables'
 import EditCodesList from '@/components/codesLists/edit/EditCodesList'
 import EditCodesListLayout from '@/components/codesLists/edit/EditCodesListLayout'
 import ErrorComponent from '@/components/layout/ErrorComponent'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 
 /**
  * Page that allow to update an existing code list.
@@ -44,9 +47,11 @@ function RouteComponent() {
   const { data: variables } = useSuspenseQuery(
     variablesQueryOptions(questionnaireId),
   )
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   return (
-    <EditCodesListLayout codesList={codesList}>
+    <EditCodesListLayout codesList={codesList} isReadonly={isReadonly}>
       <EditCodesList
         questionnaireId={questionnaireId}
         codesList={codesList}

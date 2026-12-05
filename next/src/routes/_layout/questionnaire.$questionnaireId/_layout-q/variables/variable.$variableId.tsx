@@ -1,11 +1,14 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { scopesQueryOptions } from '@/api/scopes'
 import { variablesQueryOptions } from '@/api/variables'
 import ErrorComponent from '@/components/layout/ErrorComponent'
 import EditVariable from '@/components/variables/edit/EditVariable'
 import EditVariableLayout from '@/components/variables/edit/EditVariableLayout'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 
 /**
  * Page that allow to update an existing variable.
@@ -38,9 +41,11 @@ function RouteComponent() {
   )
 
   const variable = variables.find((v) => v.id === variableId)
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   return (
-    <EditVariableLayout variable={variable}>
+    <EditVariableLayout variable={variable} isReadonly={isReadonly}>
       <EditVariable
         questionnaireId={questionnaireId}
         variable={variable}

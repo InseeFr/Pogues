@@ -1,10 +1,13 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { multimodeQueryOptions } from '@/api/multimode'
 import MultimodeOverview from '@/components/multimode/overview/MultimodeOverview'
 import MultimodeOverviewErrorComponent from '@/components/multimode/overview/layout/MultimodeOverviewErrorComponent'
 import MultimodeOverviewLayout from '@/components/multimode/overview/layout/MultimodeOverviewLayout'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 import { type MultimodeIsMovedRules } from '@/models/multimode'
 
 /**
@@ -18,9 +21,9 @@ export const Route = createFileRoute(
 )({
   component: RouteComponent,
   errorComponent: ({ error }) => (
-    <MultimodeOverviewLayout>
+    <CustomLayout>
       <MultimodeOverviewErrorComponent error={error} />
-    </MultimodeOverviewLayout>
+    </CustomLayout>
   ),
   loader: async ({ context: { queryClient }, params: { questionnaireId } }) =>
     queryClient.ensureQueryData(multimodeQueryOptions(questionnaireId)),
@@ -31,13 +34,26 @@ function RouteComponent() {
   const { data }: { data: MultimodeIsMovedRules } = useSuspenseQuery(
     multimodeQueryOptions(questionnaireId),
   )
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   return (
-    <MultimodeOverviewLayout>
+    <MultimodeOverviewLayout isReadonly={isReadonly}>
       <MultimodeOverview
         questionnaireId={questionnaireId}
         isMovedRules={data}
+        readonly={isReadonly}
       />
+    </MultimodeOverviewLayout>
+  )
+}
+
+function CustomLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { permissions } = useContext(QuestionnairePermissionContext)
+
+  return (
+    <MultimodeOverviewLayout isReadonly={!permissions.WRITE}>
+      {children}
     </MultimodeOverviewLayout>
   )
 }

@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react'
 
 import { TargetModes } from '@/models/questionnaires'
-import { renderWithRouter } from '@/testing/render'
+import { renderWithQuestionnairePermissions } from '@/testing/render'
 
 import CreateRelease from './CreateRelease'
 
@@ -9,7 +9,7 @@ const TARGET_MODES = [TargetModes.CAWI, TargetModes.CAPI, TargetModes.CATI]
 
 describe('CreateRelease', () => {
   it('shows an alert banner above the form when publishing is blocked', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <CreateRelease
         questionnaireId="q-id"
         targetModes={TARGET_MODES}
@@ -23,7 +23,7 @@ describe('CreateRelease', () => {
   })
 
   it('does not show the alert banner when publishing is allowed', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <CreateRelease
         questionnaireId="q-id"
         targetModes={TARGET_MODES}
@@ -35,7 +35,7 @@ describe('CreateRelease', () => {
   })
 
   it('should show the form when there is at least one mode other than PAPI', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <CreateRelease
         questionnaireId="q-id"
         targetModes={[TargetModes.CAWI, TargetModes.PAPI]}
@@ -55,8 +55,12 @@ describe('CreateRelease', () => {
   })
 
   it('should not show the form and display a message when only PAPI is available', async () => {
-    await renderWithRouter(
-      <CreateRelease questionnaireId="q-id" targetModes={[TargetModes.PAPI]} isPublishDisabled={false} />,
+    await renderWithQuestionnairePermissions(
+      <CreateRelease
+        questionnaireId="q-id"
+        targetModes={[TargetModes.PAPI]}
+        isPublishDisabled={false}
+      />,
     )
 
     expect(

@@ -30,7 +30,7 @@ export default function VersionsOverview({
   return (
     <div>
       {versions.length > 0 ? (
-        <>
+        <div className="space-y-2">
           <VersionContent
             versions={todaysVersions}
             questionnaireId={questionnaireId}
@@ -43,7 +43,7 @@ export default function VersionsOverview({
             questionnaireId={questionnaireId}
             label={t('history.oldVersions', { count: olderVersions.length })}
           />
-        </>
+        </div>
       ) : (
         <div className="text-center">
           <p>{t('history.noVersions')}</p>

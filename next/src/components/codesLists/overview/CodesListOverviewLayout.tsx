@@ -6,12 +6,14 @@ import ButtonLink from '@/components/ui/ButtonLink'
 type Props = {
   children: React.ReactNode
   questionnaireId: string
+  isReadonly?: boolean
 }
 
 /** Display "codes lists" title and use default content style. */
 export default function CodesListOverviewLayout({
   children,
   questionnaireId,
+  isReadonly = true,
 }: Readonly<Props>) {
   const { t } = useTranslation()
 
@@ -19,13 +21,17 @@ export default function CodesListOverviewLayout({
     <ContentWrapper
       title={t('codesLists.title')}
       action={
-        <ButtonLink
-          to="/questionnaire/$questionnaireId/codes-lists/new"
-          params={{ questionnaireId }}
-        >
-          {t('codesLists.create')}
-        </ButtonLink>
+        isReadonly ? undefined : (
+          <ButtonLink
+            to="/questionnaire/$questionnaireId/codes-lists/new"
+            params={{ questionnaireId }}
+          >
+            {t('codesLists.create')}
+          </ButtonLink>
+        )
       }
+      questionnaireId={questionnaireId}
+      isReadonly={isReadonly}
     >
       {children}
     </ContentWrapper>

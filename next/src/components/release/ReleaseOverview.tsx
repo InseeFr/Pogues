@@ -11,6 +11,7 @@ import { ReleaseRequestTile } from './overview/ReleaseRequestTile'
 interface ReleaseOveriewProps {
   pendingRequests: ReleaseRequest[]
   releases: RegistryRelease[]
+  readonly?: boolean
 }
 
 function sortByRequestDateDesc(items: ReleaseRequest[]): ReleaseRequest[] {
@@ -24,6 +25,7 @@ function sortByReleaseDateDesc(items: RegistryRelease[]): RegistryRelease[] {
 export default function ReleaseOverview({
   pendingRequests,
   releases,
+  readonly = false,
 }: Readonly<ReleaseOveriewProps>) {
   const { t } = useTranslation()
 
@@ -81,6 +83,7 @@ export default function ReleaseOverview({
               key={request.releaseRequestId}
               request={request}
               onDelete={() => onDelete(request.releaseRequestId)}
+              readonly={readonly}
             />
           ))
         ) : (

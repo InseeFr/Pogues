@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 
 import { type InitialLoopMember, LoopMemberType } from '@/models/loops'
-import { renderWithRouter } from '@/testing/render'
+import { renderWithQuestionnairePermissions } from '@/testing/render'
 
 import EditLoop from './EditLoop'
 
@@ -28,7 +28,7 @@ function getRadio(groupIndex: number, label: string) {
 
 describe('EditLoop', () => {
   it('should show the loop form filled with the values of a loop based on a scope', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <EditLoop
         questionnaireId="q-id"
         loop={{
@@ -63,7 +63,7 @@ describe('EditLoop', () => {
   })
 
   it('should show the loop form filled with the values of a loop with a fixed number of occurrences', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <EditLoop
         questionnaireId="q-id"
         loop={{
@@ -106,7 +106,7 @@ describe('EditLoop', () => {
   })
 
   it('should show the loop form filled with the values of a loop with a dynamic number of occurrences', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <EditLoop
         questionnaireId="q-id"
         loop={{

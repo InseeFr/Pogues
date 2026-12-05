@@ -8,8 +8,8 @@ import {
   COMPONENT_TYPE,
   DEFAULT_FORM_NAME,
 } from '../../../constants/pogues-constants';
+import { useQuestionnaireReadonly } from '../../../context/useQuestionnaireReadonly';
 import GenericOption from '../../../forms/controls/generic-option';
-import { useReadonly } from '../../../hooks/useReadonly';
 import Dictionary from '../../../utils/dictionary/dictionary';
 import { checkVariableNumberStart } from '../utils/component-new-edit-utils';
 import { useAggregatedDisableValidation } from '../utils/use-aggregated-disable-validation';
@@ -48,7 +48,7 @@ const ComponentNewEdit = ({
   const { disabled: disableValidation, getSetDisableValidation } =
     useAggregatedDisableValidation();
 
-  const isReadonly = useReadonly();
+  const isReadonly = useQuestionnaireReadonly();
 
   const handleClosePopup = () => {
     setShowPopup(false);

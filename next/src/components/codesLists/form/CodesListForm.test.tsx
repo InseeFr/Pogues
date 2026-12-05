@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
-import { renderWithRouter } from '@/testing/render'
+import { renderWithQuestionnairePermissions } from '@/testing/render'
 
 import CodesListForm from './CodesListForm'
 
@@ -50,7 +50,7 @@ vi.mock('@tanstack/react-router', async () => {
 describe('CodesListForm', () => {
   it('should enable the button only when all fields are filled', async () => {
     const submitFn = vi.fn()
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <CodesListForm
         questionnaireId="q-id"
         onSubmit={submitFn}
@@ -106,7 +106,7 @@ describe('CodesListForm', () => {
   })
 
   it('should display "must have label" error when empty', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <CodesListForm questionnaireId="q-id" onSubmit={vi.fn()} />,
     )
 
@@ -126,7 +126,7 @@ describe('CodesListForm', () => {
   })
 
   it('should display "code must have value" error when empty', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <CodesListForm questionnaireId="q-id" onSubmit={vi.fn()} />,
     )
 
@@ -141,7 +141,7 @@ describe('CodesListForm', () => {
   })
 
   it('should display "code must have label" error when empty', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <CodesListForm questionnaireId="q-id" onSubmit={vi.fn()} />,
     )
 
@@ -154,7 +154,7 @@ describe('CodesListForm', () => {
   })
 
   it('should display "value must be unique" error when duplicate value', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <CodesListForm questionnaireId="q-id" onSubmit={vi.fn()} />,
     )
 
@@ -175,7 +175,7 @@ describe('CodesListForm', () => {
   })
 
   it('should add and remove a code correctly', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <CodesListForm
         questionnaireId="q-id"
         onSubmit={vi.fn()}
@@ -199,7 +199,7 @@ describe('CodesListForm', () => {
   })
 
   it("allows to go back to codesLists overview page by clicking 'cancel' button", async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <CodesListForm
         questionnaireId="q-id"
         onSubmit={vi.fn()}
@@ -228,7 +228,7 @@ describe('CodesListForm', () => {
   })
 
   it('should fill the form with imported codes and close the panel on import success', async () => {
-    await renderWithRouter(
+    await renderWithQuestionnairePermissions(
       <CodesListForm questionnaireId="q-id" onSubmit={vi.fn()} />,
     )
 

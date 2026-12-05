@@ -1,11 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { questionnaireDetailsQueryOptions } from '@/api/questionnaireDetails'
 import { seriesQueryOptions } from '@/api/series'
 import { stampsQueryOptions } from '@/api/stamps'
 import ErrorComponent from '@/components/layout/ErrorComponent'
 import EditQuestionnaireDetails from '@/components/questionnaires/editDetails/EditQuestionnaireDetails'
 import DetailsOverviewLayout from '@/components/questionnaires/editDetails/EditQuestionnaireDetailsLayout'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 
 //import { agencyQueryOptions } from '@/api/agency'
 
@@ -37,6 +40,8 @@ export const Route = createFileRoute(
 function RouteComponent() {
   const questionnaireId = Route.useParams().questionnaireId
   const { questionnaireDetails, series, stamps } = Route.useLoaderData()
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   return (
     <CustomLayout>
@@ -45,11 +50,18 @@ function RouteComponent() {
         questionnaireDetails={questionnaireDetails}
         series={series}
         stamps={stamps}
+        readOnly={isReadonly}
       />
     </CustomLayout>
   )
 }
 
 function CustomLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <DetailsOverviewLayout>{children}</DetailsOverviewLayout>
+  const { permissions } = useContext(QuestionnairePermissionContext)
+
+  return (
+    <DetailsOverviewLayout isReadonly={!permissions.WRITE}>
+      {children}
+    </DetailsOverviewLayout>
+  )
 }

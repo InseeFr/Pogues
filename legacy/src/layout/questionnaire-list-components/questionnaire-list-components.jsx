@@ -9,7 +9,7 @@ import { AuthContext } from '@/auth/context';
 
 import { domSelectorForModal } from '../../constants/dom-constants';
 import { COMPONENT_TYPE } from '../../constants/pogues-constants';
-import { useReadonly } from '../../hooks/useReadonly';
+import { useQuestionnaireReadonly } from '../../context/useQuestionnaireReadonly';
 import { getSortedChildren } from '../../utils/component/component-utils';
 import Dictionary from '../../utils/dictionary/dictionary';
 import { ComponentEdit } from '../component-edit';
@@ -47,7 +47,7 @@ const QuestionnaireListComponents = (rawProps) => {
     errorsIntegrity,
   };
 
-  const isReadonly = useReadonly();
+  const isReadonly = useQuestionnaireReadonly();
 
   const { getAccessToken } = useContext(AuthContext);
 

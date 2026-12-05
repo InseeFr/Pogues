@@ -13,6 +13,7 @@ type Props = {
    * display a readonly warning allowing to restore this version.
    */
   versionId?: string
+  isReadonly?: boolean
 }
 
 export default function EditLoopLayout({
@@ -20,15 +21,16 @@ export default function EditLoopLayout({
   loop,
   questionnaireId,
   versionId,
+  isReadonly,
 }: Readonly<Props>) {
   const { t } = useTranslation()
 
   return (
     <ContentWrapper
-      isReadonly={!!versionId}
       questionnaireId={questionnaireId}
       title={t('loop.edit.title', { name: loop?.name })}
       versionId={versionId}
+      isReadonly={isReadonly}
     >
       {children}
     </ContentWrapper>

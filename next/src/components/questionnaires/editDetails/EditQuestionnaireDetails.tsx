@@ -143,10 +143,6 @@ export default function EditQuestionnaireDetails({
     />
   )
 
-  if (readOnly) {
-    return <div className="space-y-4">{formFields}</div>
-  }
-
   return (
     <FormComponent>
       <div className="mt-3">
@@ -156,6 +152,7 @@ export default function EditQuestionnaireDetails({
           isDirty={isDirty}
           isValid={isValid}
           isSubmitted={isSubmitted}
+          isDisabled={readOnly}
           validateLabel={t('common.edit')}
           ariaLabel="questionnaire-details-form"
         >

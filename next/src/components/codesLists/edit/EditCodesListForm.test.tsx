@@ -3,7 +3,7 @@ import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 import { CodesList } from '@/models/codesLists'
-import { renderWithRouter } from '@/testing/render'
+import { renderWithQuestionnairePermissions } from '@/testing/render'
 
 import EditCodesListForm from './EditCodesListForm'
 
@@ -45,7 +45,7 @@ const baseCodesList: CodesList = {
 
 const renderFormAndFillLabel = async (codesList: CodesList, label: string) => {
   const user = userEvent.setup()
-  await renderWithRouter(
+  await renderWithQuestionnairePermissions(
     <EditCodesListForm
       questionnaireId="q-id"
       codesList={codesList}

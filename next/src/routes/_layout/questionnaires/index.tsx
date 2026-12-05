@@ -65,6 +65,7 @@ function ComponentWrapper({
   return (
     <>
       <ContentHeader
+        isReadonly={false}
         title={t('questionnaires.title')}
         action={
           <ButtonLink to="/questionnaires/new">

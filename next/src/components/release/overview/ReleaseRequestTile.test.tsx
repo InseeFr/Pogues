@@ -20,6 +20,7 @@ function renderTile(
   request: ReleaseRequest,
   props: {
     onDelete?: (id: number) => void
+    isReadonly?: boolean
   } = {},
 ) {
   const queryClient = new QueryClient({
@@ -30,6 +31,7 @@ function renderTile(
       <ReleaseRequestTile
         request={request}
         onDelete={props.onDelete ?? vi.fn()}
+        isReadonly={props.isReadonly}
       />
     </QueryClientProvider>,
   )
@@ -151,7 +153,7 @@ describe('ReleaseRequestTile', () => {
   it('shows delete button when request has failed', async () => {
     const user = userEvent.setup()
     const request: ReleaseRequest = { ...baseRequest, status: 'FAILED' }
-    const { getByRole } = renderTile(request)
+    const { getByRole } = renderTile(request, { isReadonly: false })
 
     await user.click(getByRole('button', { name: /Publication ESA 2026/ }))
 
@@ -160,10 +162,24 @@ describe('ReleaseRequestTile', () => {
     ).toBeInTheDocument()
   })
 
+  it('hides the delete button when readonly', async () => {
+    const user = userEvent.setup()
+    const request: ReleaseRequest = { ...baseRequest, status: 'FAILED' }
+    const { getByRole, queryByRole } = renderTile(request, {
+      isReadonly: true,
+    })
+
+    await user.click(getByRole('button', { name: /Publication ESA 2026/ }))
+
+    expect(
+      queryByRole('button', { name: 'Delete this request' }),
+    ).not.toBeInTheDocument()
+  })
+
   it('shows delete button when request is completed', async () => {
     const user = userEvent.setup()
     const request: ReleaseRequest = { ...baseRequest, status: 'COMPLETED' }
-    const { getByRole } = renderTile(request)
+    const { getByRole } = renderTile(request, { isReadonly: false })
 
     await user.click(getByRole('button', { name: /Publication ESA 2026/ }))
 
@@ -182,7 +198,10 @@ describe('ReleaseRequestTile', () => {
     const user = userEvent.setup()
     const onDelete = vi.fn()
     const request: ReleaseRequest = { ...baseRequest, status: 'FAILED' }
-    const { getByRole } = renderTile(request, { onDelete })
+    const { getByRole } = renderTile(request, {
+      onDelete,
+      isReadonly: false,
+    })
 
     await user.click(getByRole('button', { name: /Publication ESA 2026/ }))
     await user.click(getByRole('button', { name: 'Delete this request' }))

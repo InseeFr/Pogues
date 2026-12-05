@@ -1,12 +1,15 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { loopMembersQueryOptions, loopQueryOptions } from '@/api/loops'
 import { scopesQueryOptions } from '@/api/scopes'
 import { variablesQueryOptions } from '@/api/variables'
 import ErrorComponent from '@/components/layout/ErrorComponent'
 import EditLoop from '@/components/loop/edit/EditLoop'
 import EditLoopLayout from '@/components/loop/edit/EditLoopLayout'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 
 /**
  * Page that allow to update an existing loop.
@@ -47,8 +50,11 @@ function RouteComponent() {
     variablesQueryOptions(questionnaireId),
   )
 
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
+
   return (
-    <EditLoopLayout loop={loop}>
+    <EditLoopLayout loop={loop} isReadonly={isReadonly}>
       <EditLoop
         questionnaireId={questionnaireId}
         loop={loop}

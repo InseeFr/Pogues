@@ -1,11 +1,14 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { scopesQueryOptions } from '@/api/scopes'
 import { variablesQueryOptions } from '@/api/variables'
 import ErrorComponent from '@/components/layout/ErrorComponent'
 import CreateVariable from '@/components/variables/create/CreateVariable'
 import CreateVariableLayout from '@/components/variables/create/CreateVariableLayout'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 import { Variable } from '@/models/variables'
 
 /**
@@ -37,9 +40,11 @@ function RouteComponent() {
   const { data: variables }: { data: Variable[] } = useSuspenseQuery(
     variablesQueryOptions(questionnaireId),
   )
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   return (
-    <CreateVariableLayout>
+    <CreateVariableLayout isReadonly={isReadonly}>
       <CreateVariable
         questionnaireId={questionnaireId}
         scopes={scopes}

@@ -4,7 +4,7 @@ import Papa, { type ParseResult } from 'papaparse'
 import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 
 import {
   checkInterrogationsData,
@@ -22,6 +22,7 @@ import Field from '@/components/ui/form/Field'
 import Input from '@/components/ui/form/Input'
 import RadioGroup from '@/components/ui/form/RadioGroup'
 import DeleteIcon from '@/components/ui/icons/DeleteIcon'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 import {
   FileType,
   PersonalizationQuestionnaire,
@@ -47,9 +48,11 @@ export default function PersonalizationForm({
   questionnaire,
   setQuestionnaire,
   fileData = null,
-  handleSubmit = () => { },
+  handleSubmit = () => {},
 }: Readonly<PersonalizationFormProps>) {
   const { t } = useTranslation()
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
   const emptyFileInputRef = useRef<HTMLInputElement>(null)
   const queryClient = useQueryClient()
   const [isErrorUpload, setIsErrorUpload] = useState<boolean>(false)
@@ -88,6 +91,7 @@ export default function PersonalizationForm({
 
   useEffect(() => {
     if (fileData) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setParsedFileData(fileData)
       if (typeof fileData !== 'string' && 'data' in fileData) {
         setFileType(fileTypes[0]) // CSV
@@ -217,7 +221,11 @@ export default function PersonalizationForm({
     <div className="flex flex-col min-h-[400px]">
       <div className="overflow-hidden space-y-3 my-2">
         <div className="flex flex-row items-end gap-2">
-          <Field name="context" label={t('personalization.create.context')}>
+          <Field
+            name="context"
+            label={t('personalization.create.context')}
+            disabled={isReadonly}
+          >
             <RadioGroup
               options={surveyContext.map((context) => ({
                 label: context.value ?? '',
@@ -237,6 +245,7 @@ export default function PersonalizationForm({
           <Field
             name="personalizationType"
             label={t('personalization.create.personalizationType')}
+            disabled={isReadonly}
           >
             <RadioGroup
               options={fileTypes.map((type) => ({
@@ -265,6 +274,7 @@ export default function PersonalizationForm({
           <Button
             onClick={() => emptyFileInputRef.current?.click()}
             buttonStyle={ButtonStyle.Primary}
+            disabled={isReadonly}
           >
             {t('personalization.create.uploadData')}
           </Button>

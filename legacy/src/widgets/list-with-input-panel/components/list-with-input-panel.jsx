@@ -7,7 +7,7 @@ import { FieldArray } from 'redux-form';
 
 import { domSelectorForModal } from '../../../constants/dom-constants';
 import { DEFAULT_FORM_NAME } from '../../../constants/pogues-constants';
-import { useReadonly } from '../../../hooks/useReadonly';
+import { useQuestionnaireReadonly } from '../../../context/useQuestionnaireReadonly';
 import Dictionary from '../../../utils/dictionary/dictionary';
 import { getCurrentSelectorPath } from '../../../utils/widget-utils';
 import { ErrorsPanel } from '../../errors-panel';
@@ -58,7 +58,7 @@ const ListWithInputPanel = ({
   const [selectedItemIndex, setSelectedItemIndex] = useState(undefined);
   const [showPopup, setShowPopup] = useState(false);
 
-  const isReadonly = useReadonly();
+  const isReadonly = useQuestionnaireReadonly();
 
   useEffect(() => {
     // Generation items when another item is selected

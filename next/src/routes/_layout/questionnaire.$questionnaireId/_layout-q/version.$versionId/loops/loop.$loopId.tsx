@@ -72,6 +72,7 @@ function RouteComponent() {
         loopMembers={loopMembers}
         variables={variables}
         versionId={versionId}
+        isReadonly
       />
     </CustomLayout>
   )

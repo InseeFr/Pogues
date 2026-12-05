@@ -1,6 +1,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import { multimodeQueryOptions } from '@/api/multimode'
 import {
   roundaboutVariablesQueryOptions,
@@ -9,6 +11,7 @@ import {
 import ErrorComponent from '@/components/layout/ErrorComponent'
 import EditMultimode from '@/components/multimode/edit/EditMultimode'
 import EditMultimodeLayout from '@/components/multimode/edit/EditMultimodeLayout'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 import { MultimodeIsMovedRules } from '@/models/multimode'
 import { Variable } from '@/models/variables'
 
@@ -47,9 +50,11 @@ function RouteComponent() {
   const { data: variables }: { data: Variable[] } = useSuspenseQuery(
     variablesQueryOptions(questionnaireId),
   )
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   return (
-    <EditMultimodeLayout>
+    <EditMultimodeLayout isReadonly={isReadonly}>
       <EditMultimode
         questionnaireId={questionnaireId}
         isMovedRules={isMovedRules}

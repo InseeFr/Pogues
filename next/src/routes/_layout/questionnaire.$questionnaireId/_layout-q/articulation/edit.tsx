@@ -1,6 +1,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 
+import { useContext } from 'react'
+
 import {
   articulationQueryOptions,
   articulationVariablesQueryOptions,
@@ -8,6 +10,7 @@ import {
 import EditArticulation from '@/components/articulation/edit/EditArticulation'
 import EditArticulationLayout from '@/components/articulation/edit/EditArticulationLayout'
 import ErrorComponent from '@/components/layout/ErrorComponent'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 
 /**
  * Page for editing the existing articulation items of a questionnaire.
@@ -39,9 +42,11 @@ function RouteComponent() {
   const { data: variables } = useSuspenseQuery(
     articulationVariablesQueryOptions(questionnaireId),
   )
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
 
   return (
-    <EditArticulationLayout>
+    <EditArticulationLayout isReadonly={isReadonly}>
       <EditArticulation
         questionnaireId={questionnaireId}
         variables={variables}

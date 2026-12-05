@@ -1,6 +1,8 @@
 import { type DefaultValues, type SubmitHandler } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
+import { useContext } from 'react'
+
 import { type DeleteButtonProps } from '@/components/ui/DeleteButton'
 import ControlledField from '@/components/ui/form/ControlledField'
 import ControlledVTLEditor from '@/components/ui/form/ControlledVTLEditor'
@@ -8,6 +10,7 @@ import Form from '@/components/ui/form/Form'
 import Input from '@/components/ui/form/Input'
 import RadioGroup from '@/components/ui/form/RadioGroup'
 import Select from '@/components/ui/form/Select'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 import { useFormCancel } from '@/hooks/form/useFormCancel'
 import { useReactHookfForm } from '@/hooks/form/useReactHookfForm'
 import type { InitialLoopMember } from '@/models/loops'
@@ -68,10 +71,11 @@ export default function LoopForm({
   versionId,
 }: Readonly<Props>) {
   const { t } = useTranslation()
+  const { permissions } = useContext(QuestionnairePermissionContext)
   const cancel = useFormCancel()
 
   // A loop of an older version of the questionnaire can only be displayed.
-  const isReadonly = !!versionId
+  const isDisabled = !!versionId || !permissions.WRITE
 
   const {
     control,
@@ -122,8 +126,8 @@ export default function LoopForm({
       isDirty={isDirty}
       isValid={isValid}
       isSubmitted={isSubmitted}
-      isDisabled={isReadonly}
-      disabledReason={isReadonly ? t('history.questionnaireIsReadonly') : ''}
+      isDisabled={isDisabled}
+      disabledReason={isDisabled ? t('history.versionIsReadonly') : ''}
       validateLabel={submitLabel}
       deleteButton={deleteButton}
     >
@@ -131,12 +135,12 @@ export default function LoopForm({
         control={control}
         name="name"
         label={t('loop.form.name')}
-        disabled={isReadonly}
+        disabled={isDisabled}
         required
       >
         {(field) => (
           <Input
-            disabled={isReadonly}
+            disabled={isDisabled}
             value={field.value}
             onValueChange={field.onChange}
           />
@@ -146,12 +150,12 @@ export default function LoopForm({
         control={control}
         name="basedOn"
         label={t('loop.form.basedOn')}
-        disabled={isReadonly}
+        disabled={isDisabled}
       >
         {(field) => (
           <div className="flex items-center gap-2 w-full">
             <Select<string>
-              disabled={isReadonly}
+              disabled={isDisabled}
               options={[
                 { label: t('loop.form.basedOnPlaceholder'), value: '' },
                 ...Array.from(scopes).map(([id, name]) => ({
@@ -170,7 +174,7 @@ export default function LoopForm({
           control={control}
           name="filter"
           label={t('loop.form.filter')}
-          disabled={isReadonly}
+          disabled={isDisabled}
           setError={setError}
           suggestionsVariables={variables}
         />
@@ -180,12 +184,12 @@ export default function LoopForm({
             control={control}
             name="isFixedLength"
             label={t('loop.form.isFixedLength')}
-            disabled={isReadonly}
+            disabled={isDisabled}
             required
           >
             {(field) => (
               <RadioGroup
-                disabled={isReadonly}
+                disabled={isDisabled}
                 options={[
                   { label: t('common.yes'), value: true },
                   { label: t('common.no'), value: false },
@@ -209,7 +213,7 @@ export default function LoopForm({
               control={control}
               name="size"
               label={t('loop.form.size')}
-              disabled={isReadonly}
+              disabled={isDisabled}
               required
               setError={setError}
               suggestionsVariables={variables}
@@ -218,14 +222,14 @@ export default function LoopForm({
               control={control}
               name="shouldSplitIterations"
               label={t('loop.form.singlePage')}
-              disabled={isReadonly}
+              disabled={isDisabled}
               required
             >
               {(field) => (
                 // The user is asked whether to display all occurrences on a
                 // single page, which is the opposite of splitting them.
                 <RadioGroup
-                  disabled={isReadonly}
+                  disabled={isDisabled}
                   options={[
                     { label: t('common.yes'), value: false },
                     { label: t('common.no'), value: true },
@@ -248,7 +252,7 @@ export default function LoopForm({
               control={control}
               name="minimum"
               label={t('loop.form.minimum')}
-              disabled={isReadonly}
+              disabled={isDisabled}
               required
               setError={setError}
               suggestionsVariables={variables}
@@ -257,7 +261,7 @@ export default function LoopForm({
               control={control}
               name="maximum"
               label={t('loop.form.maximum')}
-              disabled={isReadonly}
+              disabled={isDisabled}
               required
               setError={setError}
               suggestionsVariables={variables}
@@ -269,12 +273,12 @@ export default function LoopForm({
         control={control}
         name="initialMember"
         label={t('loop.form.initialMember')}
-        disabled={isReadonly}
+        disabled={isDisabled}
         required
       >
         {(field) => (
           <Select<string>
-            disabled={isReadonly}
+            disabled={isDisabled}
             options={[
               { label: t('loop.form.initialMemberPlaceholder'), value: '' },
               ...loopMembers.map(({ id, name }) => ({
@@ -298,7 +302,7 @@ export default function LoopForm({
         control={control}
         name="finalMember"
         label={t('loop.form.finalMember')}
-        disabled={isReadonly}
+        disabled={isDisabled}
         required
       >
         {(field) => (
@@ -312,7 +316,7 @@ export default function LoopForm({
             ]}
             value={field.value}
             onChange={field.onChange}
-            disabled={isReadonly || !initialMember}
+            disabled={isDisabled || !initialMember}
           />
         )}
       </ControlledField>

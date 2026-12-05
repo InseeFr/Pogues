@@ -7,8 +7,8 @@ import { VisualizationKind } from '@/api/visualize';
 import { APP } from '../../constants/dom-constants';
 import VisualizeDropdown from './visualize-dropdown';
 
-vi.mock('@/hooks/useReadonly', () => ({
-  useReadonly: vi.fn(),
+vi.mock('@/context/useQuestionnaireReadonly', () => ({
+  useQuestionnaireReadonly: vi.fn(),
 }));
 
 describe('Visualize Dropdown Component: ', () => {

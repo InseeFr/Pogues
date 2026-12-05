@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.15.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.15.0) - 2026-12-04
+
+### Added
+
+- Handle readonly mode for questionnaire when the user is not allowed to edit it
+
+### Changed
+
+- Now requires conception-questionnaire-api v5.12.0
+
+## [3.14.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.14.0) - 2026-12-03
+
+### Changed
+
+- new environnement variable `VITE_DEFAULT_TCM_ID` to set serieId of TCM (default: `pogues_TCM`)
+
+### Fixed
+
+- bump some deps to fix cves
+
 ## [3.13.1](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.13.1) - 2026-11-27
 
 ### Fixed

@@ -1,5 +1,6 @@
 import { queryOptions } from '@tanstack/react-query'
 
+import type { QuestionnairePermissions } from '@/context/QuestionnairePermissionProvider'
 import type { Questionnaire } from '@/models/questionnaires'
 
 import { instance } from './instance'
@@ -12,6 +13,7 @@ export const questionnairesKeys = {
   allByStampOrSerie: (stamp: string, serieId?: string) =>
     [...questionnairesKeys.all, { stamp, serieId }] as const,
   detail: (id: string) => [...questionnairesKeys.all, 'detail', id] as const,
+  permission: (id: string) => [...questionnairesKeys.all, id, 'permission'],
 }
 
 /**
@@ -34,6 +36,17 @@ export const questionnaireQueryOptions = (questionnaireId: string) =>
   queryOptions({
     queryKey: questionnairesKeys.detail(questionnaireId),
     queryFn: () => getQuestionnaire(questionnaireId),
+  })
+
+/**
+ * Used to retrieve a questionnaire associated to its id.
+ *
+ * @see {@link getQuestionnairePermissions}
+ */
+export const questionnairePermissionQueryOptions = (questionnaireId: string) =>
+  queryOptions({
+    queryKey: questionnairesKeys.permission(questionnaireId),
+    queryFn: () => getQuestionnairePermissions(questionnaireId),
   })
 
 /**
@@ -95,4 +108,22 @@ export async function putQuestionnaire(
   return instance.put(`/persistence/questionnaire/${id}`, qr, {
     headers: { 'Content-Type': 'application/json' },
   })
+}
+
+/** Get questionnaire permissions by id. */
+export async function getQuestionnairePermissions(
+  id: string,
+): Promise<QuestionnairePermissions> {
+  void id
+
+  return instance
+    .get(`/questionnaires/${id}/permissions`, {
+      headers: { Accept: 'application/json' },
+    })
+    .then(({ data }: { data: QuestionnairePermissions }) => {
+      return data
+    })
+  // return {
+  //   WRITE: false,
+  // }
 }

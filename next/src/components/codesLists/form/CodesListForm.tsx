@@ -1,13 +1,14 @@
 import { type SubmitHandler } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 
 import Button, { ButtonStyle } from '@/components/ui/Button'
 import ControlledField from '@/components/ui/form/ControlledField'
 import Form from '@/components/ui/form/Form'
 import Input from '@/components/ui/form/Input'
 import Label from '@/components/ui/form/Label'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
 import { useFormCancel } from '@/hooks/form/useFormCancel'
 import { useReactHookfForm } from '@/hooks/form/useReactHookfForm'
 import { type CodesList } from '@/models/codesLists'
@@ -53,6 +54,8 @@ export default function CodesListForm({
   onValuesChange,
 }: Readonly<CodesListFormProps>) {
   const { t } = useTranslation()
+  const { permissions } = useContext(QuestionnairePermissionContext)
+  const isReadonly = !permissions.WRITE
   const cancel = useFormCancel()
   const [showCsvImport, setShowCsvImport] = useState(false)
 
@@ -125,12 +128,14 @@ export default function CodesListForm({
       isDirty={isDirty}
       isValid={isValid}
       isSubmitted={isSubmitted}
+      isDisabled={isReadonly}
     >
       <ControlledField
         control={control}
         name="label"
         label={t('codesList.common.label')}
         required
+        disabled={isReadonly}
       >
         {(field) => (
           <Input value={field.value} onValueChange={field.onChange} />
@@ -142,6 +147,7 @@ export default function CodesListForm({
             type="button"
             onClick={() => setShowCsvImport((v) => !v)}
             buttonStyle={ButtonStyle.Primary}
+            disabled={isReadonly}
           >
             {t('codesList.import.importButton')}
           </Button>
