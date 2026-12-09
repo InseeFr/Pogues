@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import PageQuestionnaireMerge from './page-questionnaire-merge';
 
 const mapStateToProps = (
-  state,
+  _state,
   {
     match: {
       params: { id },
@@ -11,7 +11,6 @@ const mapStateToProps = (
   },
 ) => ({
   id,
-  questionnaire: state.questionnaireById[id],
 });
 
 const PageQuestionnaireMergeContainer = connect(mapStateToProps)(

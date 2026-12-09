@@ -268,8 +268,11 @@ function GenericInput({
         )}
         <ExternalQuestionnaireDropdown
           questionnaireId={activeQuestionnaire.id}
+          selectedComponentId={selectedComponent?.id}
           disabled={
             isReadonly ||
+            // features in this dropdown cause a page change: unsaved modifications would be lost
+            isQuestionnaireModified ||
             (selectedComponent &&
               selectedComponent.type !== SEQUENCE &&
               selectedComponent.type !== EXTERNAL_ELEMENT)

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.15.1](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.15.1) - 2026-12-08
+
+### Fixed
+
+- next: group all legacy pages under a shared pathless layout route (`_legacy-layout`) to avoid re-rendering the legacy component when navigating between them
+  - routes now rendered by `_layout-q/_legacy-layout.tsx`:
+    - `/questionnaire/:id`
+    - `/questionnaire/:id/composition`
+    - `/questionnaire/:id/tcm-composition`
+    - `/questionnaire/:id/merge`
+    - `/questionnaire/:id/duplicate-variables`
+
+- Composition & TCM composition pages are not crashing anymore (appeared since 3.15.0), save questionnaire after merging it with reference
+
 ## [3.15.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.15.0) - 2026-12-04
 
 ### Added

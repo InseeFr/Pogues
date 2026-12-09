@@ -1,9 +1,10 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect } from 'react';
 
 import PropTypes from 'prop-types';
 
 import { AuthContext } from '@/auth/context';
 
+import { useLoadActiveQuestionnaire } from '../../hooks/use-load-active-questionnaire';
 import { GenericInput } from '../generic-input';
 import Loader from '../loader';
 import { QuestionnaireListComponents } from '../questionnaire-list-components';
@@ -14,93 +15,27 @@ import { QuestionnaireNav } from '../questionnaire-nav';
 export const propTypes = {
   id: PropTypes.string.isRequired,
   versionId: PropTypes.string,
-  loadQuestionnaire: PropTypes.func.isRequired,
-  loadQuestionnaireWithVersion: PropTypes.func.isRequired,
-  setActiveQuestionnaire: PropTypes.func.isRequired,
-  setActiveComponents: PropTypes.func.isRequired,
-  setActiveCodeLists: PropTypes.func.isRequired,
-  setActiveVariables: PropTypes.func.isRequired,
-  questionnaire: PropTypes.shape({
-    id: PropTypes.string,
-  }),
-  components: PropTypes.object,
-  activeQuestionnaire: PropTypes.object,
-  codeLists: PropTypes.object,
-  calculatedVariables: PropTypes.object,
-  externalVariables: PropTypes.object,
-  collectedVariablesByQuestion: PropTypes.object,
   history: PropTypes.object.isRequired,
 };
 
 export const defaultProps = {
   versionId: '',
-  questionnaire: {},
-  activeQuestionnaire: {},
-  components: {},
-  codeLists: {},
-  calculatedVariables: {},
-  externalVariables: {},
-  collectedVariablesByQuestion: {},
 };
 
 const PageQuestionnaire = (props) => {
   const {
     id,
     versionId,
-    questionnaire,
-    components,
-    codeLists,
-    calculatedVariables,
-    externalVariables,
-    collectedVariablesByQuestion,
     loading,
     loadingError,
-    loadQuestionnaire,
-    loadQuestionnaireWithVersion,
-    setActiveQuestionnaire,
-    setActiveComponents,
-    setActiveCodeLists,
-    setActiveVariables,
     loadExternalQuestionnairesIfNeeded,
     history,
     appState,
   } = props;
 
-  const [toInitialize, setToInitialize] = useState(false);
-
   const { getAccessToken } = useContext(AuthContext);
 
-  useEffect(() => {
-    const load = async () => {
-      const accessToken = await getAccessToken();
-      if (versionId) {
-        loadQuestionnaireWithVersion(id, versionId, accessToken);
-      } else {
-        loadQuestionnaire(id, accessToken);
-      }
-      setToInitialize(true);
-    };
-
-    if (!questionnaire || questionnaire.id !== id) load();
-  }, [id, questionnaire?.id, versionId]);
-
-  useEffect(() => {
-    const load = async () => {
-      setActiveQuestionnaire(questionnaire);
-      setActiveComponents(components);
-      setActiveCodeLists(codeLists);
-      setActiveVariables({
-        activeCalculatedVariablesById: calculatedVariables,
-        activeExternalVariablesById: externalVariables,
-        collectedVariableByQuestion: collectedVariablesByQuestion,
-      });
-      setToInitialize(false);
-    };
-
-    if (toInitialize && questionnaire) {
-      load();
-    }
-  }, [toInitialize, questionnaire?.id]);
+  useLoadActiveQuestionnaire(id, versionId);
 
   useEffect(() => {
     const loadExternalQuestionnairesIfNeededWithToken = async (ref) => {

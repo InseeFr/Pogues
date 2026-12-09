@@ -12,7 +12,12 @@ import Dictionary from '../../../../utils/dictionary/dictionary';
  * with a dropdown behavior with links to different
  * visualizations of the PDF : WEB, PDF or ODT
  */
-function ExternalQuestionnaireDropdown({ questionnaireId = undefined, disabled = false, top = true }) {
+function ExternalQuestionnaireDropdown({
+  questionnaireId = undefined,
+  selectedComponentId = undefined,
+  disabled = false,
+  top = true,
+}) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const wrapperRef = useRef(null);
 
@@ -55,6 +60,11 @@ function ExternalQuestionnaireDropdown({ questionnaireId = undefined, disabled =
       page: 'merge',
     },
   ];
+
+  const search = selectedComponentId
+    ? `?${new URLSearchParams({ selectedComponentId })}`
+    : '';
+
   return (
     <div
       className={ClassSet({
@@ -87,7 +97,9 @@ function ExternalQuestionnaireDropdown({ questionnaireId = undefined, disabled =
         {linksQuestionnaire.map((link) => {
           return (
             <li key={link.actionLabel}>
-              <Link to={`/questionnaire/${questionnaireId}/${link.page}`}>
+              <Link
+                to={`/questionnaire/${questionnaireId}/${link.page}${search}`}
+              >
                 {link.actionLabel}
               </Link>
             </li>
@@ -102,6 +114,7 @@ function ExternalQuestionnaireDropdown({ questionnaireId = undefined, disabled =
 
 ExternalQuestionnaireDropdown.propTypes = {
   questionnaireId: PropTypes.string,
+  selectedComponentId: PropTypes.string,
   disabled: PropTypes.bool,
   top: PropTypes.bool,
 };

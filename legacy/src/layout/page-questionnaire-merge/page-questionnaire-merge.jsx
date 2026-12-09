@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 
 import { useHistory } from 'react-router-dom';
 
+import { useLoadActiveQuestionnaire } from '../../hooks/use-load-active-questionnaire';
 import { QuestionnaireList } from '../questionnaire-list';
 import { QuestionnaireNav } from '../questionnaire-nav';
 
@@ -9,6 +10,7 @@ import { QuestionnaireNav } from '../questionnaire-nav';
 
 const PageQuestionnaireMerge = ({ id }) => {
   const history = useHistory();
+  useLoadActiveQuestionnaire(id);
 
   const routeBackToQuestionnaire = useCallback(() => {
     const path = `/questionnaire/${id}`;

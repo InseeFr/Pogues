@@ -3,14 +3,14 @@ import { connect } from 'react-redux';
 import PageQuestionnaireComposition from './page-questionnaire-composition';
 
 const mapStateToProps = (
-  state,
+  _state,
   {
     match: {
       params: { id },
     },
   },
 ) => ({
-  questionnaire: state.questionnaireById[id],
+  id,
 });
 
 const PageQuestionnaireCompositionContainer = connect(mapStateToProps)(

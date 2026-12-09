@@ -28,6 +28,7 @@ const QuestionnaireList = ({
   isTcm = false,
   handleCloseNewQuestionnaire = undefined,
   mergeQuestionnaires = undefined,
+  saveActiveQuestionnaire = undefined,
   loadQuestionnaireList,
   deleteQuestionnaireList = undefined,
   selectedStamp = 'FAKEPERMISSION',
@@ -58,14 +59,30 @@ const QuestionnaireList = ({
   const [showPopup, setShowPopup] = useState(false);
   const [options, setOptions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [saveError, setSaveError] = useState(false);
+
+  /**
+   * Save the questionnaire and go back to the questionnaire page once it is saved.
+   */
+  const saveAndClose = useCallback(async () => {
+    setSaveError(false);
+    const accessToken = await getAccessToken();
+    // resolves with the success action, or undefined if the save failed
+    const saved = await saveActiveQuestionnaire(accessToken);
+    if (saved) {
+      handleCloseNewQuestionnaire();
+    } else {
+      setSaveError(true);
+    }
+  }, [getAccessToken, saveActiveQuestionnaire, handleCloseNewQuestionnaire]);
 
   const fusionateQuestionnaire = useCallback(
     async (checkedQuestionnaire) => {
       const accessToken = await getAccessToken();
-      mergeQuestionnaires(checkedQuestionnaire, accessToken);
-      handleCloseNewQuestionnaire();
+      await mergeQuestionnaires(checkedQuestionnaire, accessToken);
+      await saveAndClose();
     },
-    [handleCloseNewQuestionnaire, mergeQuestionnaires, getAccessToken],
+    [mergeQuestionnaires, getAccessToken, saveAndClose],
   );
 
   function addQuestionnaireRef(checkedQuestionnaire) {
@@ -106,7 +123,7 @@ const QuestionnaireList = ({
       .then(updateParentChildren)
       .then(orderComponents)
       .then(handleNewChildQuestionnaireRef(checkedQuestionnaire))
-      .then(handleCloseNewQuestionnaire);
+      .then(saveAndClose);
   }
 
   const handleAction = (id, label) => {
@@ -227,6 +244,11 @@ const QuestionnaireList = ({
           </button>
         </div>
       )}
+      {saveError && (
+        <div className="alert alert-danger" role="alert">
+          {Dictionary.notSaved}
+        </div>
+      )}
       <div className="box home-questionnaires">
         {!isTcm && (
           <>
@@ -320,6 +342,7 @@ QuestionnaireList.propTypes = {
   handleNewChildQuestionnaireRef: PropTypes.func,
   handleCloseNewQuestionnaire: PropTypes.func,
   mergeQuestionnaires: PropTypes.func,
+  saveActiveQuestionnaire: PropTypes.func,
   deleteQuestionnaireList: PropTypes.func,
   setSelectedStamp: PropTypes.func,
   createComponent: PropTypes.func,

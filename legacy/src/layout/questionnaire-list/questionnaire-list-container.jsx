@@ -1,5 +1,6 @@
 import { connect } from 'react-redux';
 
+import { saveActiveQuestionnaire } from '../../actions/app-state';
 import {
   createComponent,
   orderComponents,
@@ -40,6 +41,7 @@ const mapDispatchToProps = {
   deleteQuestionnaireList,
   duplicateQuestionnaire,
   mergeQuestionnaires,
+  saveActiveQuestionnaire,
   setSelectedStamp,
   createComponent,
   updateParentChildren,

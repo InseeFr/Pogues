@@ -4,15 +4,15 @@ import { useContext } from 'react'
 
 import ReadonlyWarning from '@/components/layout/ReadonlyWarning'
 import { LegacyComponent } from '@/components/legacy'
-import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
+import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext'
 
 export const Route = createFileRoute(
-  '/_layout/questionnaire/$questionnaireId/_layout-q/duplicate-variables',
+  '/_layout/questionnaire/$questionnaireId/_layout-q/_legacy-layout',
 )({
-  component: RouteComponent,
+  component: LegacyLayout,
 })
 
-function RouteComponent() {
+function LegacyLayout() {
   const questionnaireId = Route.useParams().questionnaireId
   const { permissions } = useContext(QuestionnairePermissionContext)
   const isReadonly = !permissions.WRITE
