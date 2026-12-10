@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.16.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.16.0) - 2026-12-09
+
+### Added
+
+- Add new accessibility declaration page
+- Add footer component
+- Add skiplinks at the top of the page (accessible through keyboard navigation)
+
 ## [3.15.1](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.15.1) - 2026-12-08
 
 ### Fixed

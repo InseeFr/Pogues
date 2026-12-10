@@ -30,7 +30,7 @@ export default function Header({ user }: Readonly<HeaderProps>) {
         </h1>{' '}
         <div className="text-sm">v{appVersion}</div>
       </div>
-      <div className="flex justify-center gap-x-15">
+      <div className="flex justify-center">
         <a
           className="flex items-center hover:underline gap-x-1"
           href="https://inseefr.github.io/Bowie/1._Pogues/"
@@ -45,13 +45,13 @@ export default function Header({ user }: Readonly<HeaderProps>) {
         </a>
       </div>
       {isContactEnabled && (
-        <div className="flex justify-center gap-x-15 px-3 py-2">
-          <a
+        <div className="flex justify-center gap-x-5 py-2 mr-2">
+          <Link
             className="flex items-center gap-x-1 hover:underline"
-            href="/contactUs"
+            to="/contactUs"
           >
             {t('common.contactUs.title')}
-          </a>
+          </Link>
         </div>
       )}
 
