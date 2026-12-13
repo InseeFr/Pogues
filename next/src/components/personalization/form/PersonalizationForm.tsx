@@ -4,7 +4,7 @@ import Papa, { type ParseResult } from 'papaparse'
 import toast from 'react-hot-toast'
 import { useTranslation } from 'react-i18next'
 
-import { useContext, useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
   checkInterrogationsData,
@@ -70,16 +70,19 @@ export default function PersonalizationForm({
       value: SurveyContextValueEnum.BUSINESS,
     },
   ]
-  const fileTypes: FileType[] = [
-    {
-      name: t('personalization.create.csvDescription'),
-      value: 'text/csv',
-    },
-    {
-      name: t('personalization.create.jsonDescription'),
-      value: 'application/json',
-    },
-  ]
+  const fileTypes: FileType[] = useMemo(
+    () => [
+      {
+        name: t('personalization.create.csvDescription'),
+        value: 'text/csv',
+      },
+      {
+        name: t('personalization.create.jsonDescription'),
+        value: 'application/json',
+      },
+    ],
+    [t],
+  )
   const [fileType, setFileType] = useState<FileType>(
     typeof fileData === 'string' && fileData
       ? fileTypes[1] // JSON
@@ -88,6 +91,13 @@ export default function PersonalizationForm({
   const [parsedFileData, setParsedFileData] = useState<
     ParseResult<unknown> | string | null
   >(null)
+
+  // Keep the latest questionnaire for the fileData sync effect without
+  // re-running it on every questionnaire change (would overwrite edits).
+  const questionnaireRef = useRef(questionnaire)
+  useEffect(() => {
+    questionnaireRef.current = questionnaire
+  }, [questionnaire])
 
   useEffect(() => {
     if (fileData) {
@@ -99,11 +109,11 @@ export default function PersonalizationForm({
         setFileType(fileTypes[1]) // JSON
       }
       setQuestionnaire({
-        ...questionnaire,
+        ...questionnaireRef.current,
         interrogationData: getFileFromParseResult(fileData),
       })
     }
-  }, [fileData])
+  }, [fileData, fileTypes, setQuestionnaire])
 
   const checkFileData = useMutation({
     mutationFn: (file: File) => {
