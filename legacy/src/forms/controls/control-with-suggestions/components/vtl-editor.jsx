@@ -63,11 +63,11 @@ const VTLEditor = ({
       lineDecorationsWidth: 0,
       lineNumbersMinChars: 0,
       renderLineHighlight: 'none',
+      fixedOverflowWidgets: true,
+      hover: { enabled: true, above: true },
       readOnly: disabled,
       // Labels are not VTL expressions: hide Monaco squiggles from the parser.
-      ...(blockOnSyntaxErrors
-        ? {}
-        : { renderValidationDecorations: 'off' }),
+      ...(blockOnSyntaxErrors ? {} : { renderValidationDecorations: 'off' }),
     }),
     [disabled, blockOnSyntaxErrors],
   );

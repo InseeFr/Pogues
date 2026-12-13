@@ -12,8 +12,8 @@ import { useCallback, useMemo } from 'react'
 import { type Variable } from '@/models/variables'
 
 import Field, { type Props as FieldProps } from './Field'
-import { computeAntlrVariables } from './utils/vtlEditor'
 import { filterPoguesDollarCompatibilityErrors } from './utils/vtlDollarCompatibility'
+import { computeAntlrVariables } from './utils/vtlEditor'
 
 type Props = {
   /** Additional information about the field. */
@@ -120,6 +120,8 @@ export default function VTLEditor({
       folding: false,
       lineDecorationsWidth: 0,
       renderLineHighlight: 'none' as const,
+      fixedOverflowWidgets: true,
+      hover: { enabled: true, above: true },
       readOnly: disabled,
       ariaRequired: required,
       ...(blockOnSyntaxErrors
