@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { Dispatch, SetStateAction, useEffect, useState } from 'react'
+import { Dispatch, SetStateAction, useMemo, useState } from 'react'
 
 import { Filter as FilterModel } from '@/models/filters'
 
@@ -31,7 +31,6 @@ export default function Filters<T>({
   const [activeFilters, setActiveFilters] = useState<
     Map<string, ActiveFilter<T>>
   >(new Map())
-  const [filteredLength, setFilteredLength] = useState<number>(data.length)
 
   /** Set the new filter as active, with the provided value. */
   function onActiveFilter(
@@ -52,16 +51,22 @@ export default function Filters<T>({
     setActiveFilters(newMap)
   }
 
-  /* Filter the data accordingly. */
-  useEffect(() => {
+  const filteredData = useMemo(() => {
     let newData = [...data]
     activeFilters.forEach(({ onFilter, value }: ActiveFilter<T>) => {
       // @ts-expect-error value type is based on the filter type
       newData = newData.filter((v) => onFilter(v, value))
     })
-    setFilteredData(newData)
-    setFilteredLength(newData.length)
-  }, [activeFilters, data, setFilteredData])
+    return newData
+  }, [activeFilters, data])
+
+  // Sync derived list to the parent without an effect (avoids
+  // react-hooks/set-state-in-effect after the React Compiler lint rules).
+  const [prevFilteredData, setPrevFilteredData] = useState(filteredData)
+  if (filteredData !== prevFilteredData) {
+    setPrevFilteredData(filteredData)
+    setFilteredData(filteredData)
+  }
 
   return (
     <div className="space-y-3">
@@ -79,7 +84,7 @@ export default function Filters<T>({
         aria-live="polite"
         className="font-medium text-base/10 text-right"
       >
-        {t('filter.result', { count: filteredLength })}
+        {t('filter.result', { count: filteredData.length })}
       </p>
     </div>
   )

@@ -9,7 +9,7 @@ interface JsonViewerProps {
 /**
  * source: previous prismjs json viewer theme
  */
-export const jsonViewerTheme: Record<string, string> = {
+const jsonViewerTheme: Record<string, string> = {
   '--w-rjv-font-family':
     'Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace',
   '--w-rjv-color': '#000',
