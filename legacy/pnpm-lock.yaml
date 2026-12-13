@@ -20,17 +20,17 @@ importers:
   .:
     dependencies:
       '@making-sense/antlr-editor':
-        specifier: ^2.9.5
-        version: 2.9.5(antlr4ng-cli@2.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@7.2.0)
+        specifier: ^2.10.2
+        version: 2.10.2(antlr4ng-cli@2.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@7.2.0)
       '@making-sense/antlr4ng':
-        specifier: ^3.0.16
-        version: 3.0.16(antlr4ng-cli@2.0.0)
+        specifier: ^3.0.17
+        version: 3.0.17(antlr4ng-cli@2.0.0)
       '@making-sense/vtl-2-1-antlr-tools-ts':
-        specifier: ^1.0.6
-        version: 1.0.6(@making-sense/antlr4ng@3.0.16(antlr4ng-cli@2.0.0))
+        specifier: ^1.1.0
+        version: 1.1.0(@making-sense/antlr4ng@3.0.17(antlr4ng-cli@2.0.0))
       '@making-sense/vtl-2-1-monaco-tools-ts':
-        specifier: ^1.0.2
-        version: 1.0.2
+        specifier: ^1.1.1
+        version: 1.1.1
       draft-js:
         specifier: 0.11.7
         version: 0.11.7(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -768,37 +768,37 @@ packages:
         integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==,
       }
 
-  '@making-sense/antlr-editor@2.9.5':
+  '@making-sense/antlr-editor@2.10.2':
     resolution:
       {
-        integrity: sha512-42cMvZH7zH0J2BCs8ZucX4qJryfz/ho/VVIkR3jKCp8f9X0VluLWq9Jib+mxoiU/YcCoE2pR5lfjCavcQpD2RA==,
+        integrity: sha512-r6qLInR4o7akii6ZrUjsi6eGSlD+YojKJvLy+t2H1U3dvgSR/8WS7r7g/qvn/e7ao4LaRHvYue6lrJp/k4ji7Q==,
       }
     engines: { node: '>=20.19.0' }
     peerDependencies:
       react: '>=19.0.0'
       react-dom: '>=19.0.0'
 
-  '@making-sense/antlr4ng@3.0.16':
+  '@making-sense/antlr4ng@3.0.17':
     resolution:
       {
-        integrity: sha512-mh6VokrVIXYaVPkVd9uPMNFnYckSWXGGpRGIIWb6h1INoi53ubzazlqosapx+1LkzXGjHxBRlzP1wsmE1KwsDw==,
+        integrity: sha512-fpsGG7cXeqZwwiIZ16Endik/5lhR8qn7GPZ90/BJh3RrlgcWcnH0jWdsr1KJ0qECTbpHuYVCjtZ1AUtvP2Y0Wg==,
       }
     peerDependencies:
       antlr4ng-cli: ^2.0.0
 
-  '@making-sense/vtl-2-1-antlr-tools-ts@1.0.6':
+  '@making-sense/vtl-2-1-antlr-tools-ts@1.1.0':
     resolution:
       {
-        integrity: sha512-/0Br22MKNrnssEMI94n3ztTjob9zK8TpEha5wM/n6Z1YWRIbidvFLtyoCf3C/Kh7Hm62q8AsnQ4NM3gyGgCF0Q==,
+        integrity: sha512-SbpzhYU8aRK2XJTJCbrQPOgcmTxcZeV2lEpF+CRiXYHuCemdkGd2ntzKRQzmw1AiWG1UhYPc3+AxbTj8+xhzuQ==,
       }
     engines: { node: '>=20.0.0' }
     peerDependencies:
-      '@making-sense/antlr4ng': ^3.0.16
+      '@making-sense/antlr4ng': ^3.0.17
 
-  '@making-sense/vtl-2-1-monaco-tools-ts@1.0.2':
+  '@making-sense/vtl-2-1-monaco-tools-ts@1.1.1':
     resolution:
       {
-        integrity: sha512-sCelpsqLrQvo4CfRdEq8La/y9Z2I3PJAuiYtphoYxgwiS7He4J3R02xkuXDP0l9g1Z5DC50JQygtVJIOUR4yIQ==,
+        integrity: sha512-RAF/a7tPflq6NURmJbzvLypYbJd4Tdop7pIU1nKBGRVxRsYB0VF4gSqgdBpGAZdao/JcusDgg7Y5L0Kf436hwQ==,
       }
 
   '@module-federation/dts-plugin@2.9.1':
@@ -5756,9 +5756,9 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@making-sense/antlr-editor@2.9.5(antlr4ng-cli@2.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@7.2.0)':
+  '@making-sense/antlr-editor@2.10.2(antlr4ng-cli@2.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@7.2.0)':
     dependencies:
-      '@making-sense/antlr4ng': 3.0.16(antlr4ng-cli@2.0.0)
+      '@making-sense/antlr4ng': 3.0.17(antlr4ng-cli@2.0.0)
       '@monaco-editor/react': 4.7.0(monaco-editor@0.56.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       debug: 4.4.3(supports-color@7.2.0)
       monaco-editor: 0.56.0
@@ -5768,15 +5768,15 @@ snapshots:
       - antlr4ng-cli
       - supports-color
 
-  '@making-sense/antlr4ng@3.0.16(antlr4ng-cli@2.0.0)':
+  '@making-sense/antlr4ng@3.0.17(antlr4ng-cli@2.0.0)':
     dependencies:
       antlr4ng-cli: 2.0.0
 
-  '@making-sense/vtl-2-1-antlr-tools-ts@1.0.6(@making-sense/antlr4ng@3.0.16(antlr4ng-cli@2.0.0))':
+  '@making-sense/vtl-2-1-antlr-tools-ts@1.1.0(@making-sense/antlr4ng@3.0.17(antlr4ng-cli@2.0.0))':
     dependencies:
-      '@making-sense/antlr4ng': 3.0.16(antlr4ng-cli@2.0.0)
+      '@making-sense/antlr4ng': 3.0.17(antlr4ng-cli@2.0.0)
 
-  '@making-sense/vtl-2-1-monaco-tools-ts@1.0.2': {}
+  '@making-sense/vtl-2-1-monaco-tools-ts@1.1.1': {}
 
   '@module-federation/dts-plugin@2.9.1(typescript@5.9.3)':
     dependencies:
