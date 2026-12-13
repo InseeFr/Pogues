@@ -8,7 +8,11 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 
 const require = createRequire(import.meta.url);
 
-/** antlr-editor is CJS → force monaco ESM (AMD min build breaks under Vite). */
+/**
+ * antlr-editor is CJS → `require("monaco-editor")` hits the AMD min build.
+ * Map that entry to ESM editor.main (API + hover / marker contributions).
+ * Do not resolve `monaco-editor/esm/...` via exports: it doubles `esm/vs`.
+ */
 function resolveMonacoEsm(): string {
   const requireFromAntlr = createRequire(
     require.resolve('@making-sense/antlr-editor/package.json'),
@@ -16,7 +20,7 @@ function resolveMonacoEsm(): string {
   const cjsEntry = requireFromAntlr.resolve('monaco-editor');
   const esmEntry = cjsEntry.replace(
     /min[/\\]vs[/\\](?:index|editor[/\\]editor\.main)\.js$/,
-    'esm/vs/index.js',
+    'esm/vs/editor/editor.main.js',
   );
   if (esmEntry === cjsEntry) {
     throw new Error(

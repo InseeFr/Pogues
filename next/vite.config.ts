@@ -54,14 +54,24 @@ function buildMergedEnvOptions() {
 
 const require = createRequire(import.meta.url)
 
-/** antlr-editor is CJS → force monaco ESM (AMD min build breaks under Vite). */
+/**
+ * antlr-editor is CJS → `require("monaco-editor")` hits the AMD min build.
+ * Map that entry to ESM editor.main (API + hover / marker contributions).
+ * Do not resolve `monaco-editor/esm/...` via exports: it doubles `esm/vs`.
+ */
 function resolveMonacoEsm(): string {
   const requireFromAntlr = createRequire(
     require.resolve('@making-sense/antlr-editor/package.json'),
   )
-  return requireFromAntlr
-    .resolve('monaco-editor')
-    .replace(/min[/\\]vs[/\\]index\.js$/, 'esm/vs/index.js')
+  const cjsEntry = requireFromAntlr.resolve('monaco-editor')
+  const esmEntry = cjsEntry.replace(
+    /min[/\\]vs[/\\](?:index|editor[/\\]editor\.main)\.js$/,
+    'esm/vs/editor/editor.main.js',
+  )
+  if (esmEntry === cjsEntry) {
+    throw new Error(`Unable to map monaco-editor CJS entry to ESM: ${cjsEntry}`)
+  }
+  return esmEntry
 }
 
 function serializeCspPolicy(policy: CspPolicy): string {
