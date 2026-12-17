@@ -1,0 +1,8 @@
+{
+  "myStamp": "My stamps",
+  "mySeries": "My series",
+  "noStamp": "You do not have access to any stamp",
+  "noSerie": "You do not have access to any serie",
+  "title": "Home",
+  "welcome": "Welcome {{name}}"
+}

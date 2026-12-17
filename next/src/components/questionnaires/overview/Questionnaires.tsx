@@ -1,4 +1,3 @@
-import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 import { useState } from 'react'
@@ -6,45 +5,52 @@ import { useState } from 'react'
 import { QuestionnaireDTO } from '@/api/models/questionnaireDTO'
 import Field from '@/components/ui/form/Field'
 import Input from '@/components/ui/form/Input'
-import { Stamp } from '@/models/stamps'
+import type { SerieItem } from '@/models/series'
+import type { Stamp } from '@/models/stamps'
 
+import SeriesSelector from './SeriesSelector'
 import StampsSelector from './StampsSelector'
 import TableQuestionnaires from './TableQuestionnaires'
 
-interface QuestionnairesProps {
-  selectedStamp: string
-  stamps?: Stamp[]
+type QuestionnairesProps = {
   questionnaires?: QuestionnaireDTO[]
-}
+} & (
+  | {
+      /** Questionnaires are fetched by stamp. */
+      selectorType: 'stamp'
+      selectedStamp: string
+      stamps?: Stamp[]
+    }
+  | {
+      /** Questionnaires are fetched by serie */
+      selectorType: 'serie'
+      selectedSerieId?: string
+      series?: SerieItem[]
+    }
+)
 
 /** Display the page with the questionnaires and various filters options. */
-export default function Questionnaires({
-  selectedStamp,
-  stamps = [],
-  questionnaires = [],
-}: Readonly<QuestionnairesProps>) {
+export default function Questionnaires(props: Readonly<QuestionnairesProps>) {
+  const { questionnaires = [], selectorType } = props
   const { t } = useTranslation()
   const [filter, setFilter] = useState<string>('')
-  const navigate = useNavigate()
-
-  /** Change page based on stamp chosen from the selector. */
-  function handleStampSelection(stamp: string | null) {
-    const search = stamp ? { stamp } : undefined
-    navigate({
-      to: '/questionnaires',
-      search,
-    })
-  }
+  const isSerieMissing = selectorType === 'serie' && !props.selectedSerieId
 
   return (
     <>
       <div className="grid grid-cols-[1fr_3fr] space-x-4">
         <div>
-          <StampsSelector
-            selectedStamp={selectedStamp}
-            stamps={stamps}
-            onSelect={(id) => handleStampSelection(id)}
-          />
+          {selectorType === 'stamp' ? (
+            <StampsSelector
+              selectedStamp={props.selectedStamp}
+              stamps={props.stamps}
+            />
+          ) : (
+            <SeriesSelector
+              selectedSerieId={props.selectedSerieId}
+              series={props.series}
+            />
+          )}
         </div>
         <div>
           <Field label={t('questionnaires.search')}>
@@ -52,12 +58,19 @@ export default function Questionnaires({
               placeholder={t('questionnaires.search')}
               value={filter}
               onValueChange={(value) => setFilter(value)}
+              disabled={isSerieMissing}
             />
           </Field>
         </div>
       </div>
-      {questionnaires ? (
+      {isSerieMissing ? (
+        <p className="text-secondary italic">
+          {t('questionnaires.noSerieSelected')}
+        </p>
+      ) : (
         <TableQuestionnaires
+          showSerie={selectorType === 'stamp'}
+          showStamp={selectorType === 'serie'}
           questionnaires={questionnaires.filter((q) => {
             return (
               q.label.toLowerCase().includes(filter.toLowerCase()) ||
@@ -65,8 +78,6 @@ export default function Questionnaires({
             )
           })}
         />
-      ) : (
-        <div>{t('common.loading')}</div>
       )}
     </>
   )

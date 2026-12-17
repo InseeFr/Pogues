@@ -23,6 +23,23 @@ export async function getSeries(): Promise<SerieItem[]> {
     })
 }
 
+export const userSeriesQueryOptions = () =>
+  queryOptions({
+    queryKey: ['users', 'me', 'series'] as const,
+    queryFn: getUserSeries,
+  })
+
+/** Get the series on which the current user has write rights. */
+export async function getUserSeries(): Promise<SerieItem[]> {
+  return instance
+    .get(`/users/me/series`, {
+      headers: { 'Content-Type': 'application/json' },
+    })
+    .then(({ data }: { data: SerieItem[] }) => {
+      return data
+    })
+}
+
 export const serieDetailsQueryOptions = (serieId: string) =>
   queryOptions({
     queryKey: detailsKeys.serie(serieId),

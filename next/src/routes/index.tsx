@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 
+import { DEFAULT_ROUTE } from '@/utils/homePage'
 import { loginLoader } from '@/utils/loginLoader'
 
 export const Route = createFileRoute('/')({
@@ -9,6 +10,6 @@ export const Route = createFileRoute('/')({
 
 function RouteComponent() {
   const navigate = useNavigate()
-  navigate({ to: '/questionnaires' })
+  navigate({ to: DEFAULT_ROUTE })
   return null
 }

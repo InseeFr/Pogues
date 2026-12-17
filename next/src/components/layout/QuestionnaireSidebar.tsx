@@ -41,11 +41,7 @@ export default function QuestionnaireSidebar() {
     <Sidebar>
       {/** Navigation item not related to the questionnaire. */}
       <ul>
-        <SidebarItem
-          label={t('common.home')}
-          Icon={HomeIcon}
-          path="/questionnaires"
-        />
+        <SidebarItem label={t('common.home')} Icon={HomeIcon} path="/" />
       </ul>
       {/** Navigation items that change with the version. */}
       <div>

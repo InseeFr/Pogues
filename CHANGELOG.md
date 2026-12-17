@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.18.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.18.0) - 2026-12-16
+
+### Added
+
+- New homepage with stamp and serie selection, available with `VITE_ENABLE_HOME_PAGE`.
+
+### Changed
+
+- When `VITE_ENABLE_HOME_PAGE` is enabled, the questionnaires list by stamp is no longer the homepage. Pages for searching questionnaire by stamp or serie are now accessible from the homepage.
+
+## [3.17.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.17.0) - 2026-12-16
+
+### Added
+
+- Add a new page for searching questionnaires by serie, on the route `/questionnaires/serie`. Searching questionnaires by serie or by stamp are 2 separate pages.
+
+### Changed
+
+- The route for searching questionnaires by stamp is now `/questionnaires/stamp`. This route is now the root route of the app, and the previous route `/questionnaires` redirects to the new one.
+
 ## [3.16.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.16.0) - 2026-12-09
 
 ### Added

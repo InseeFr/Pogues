@@ -7,6 +7,10 @@ import ChevronRightIcon from '@/components/ui/icons/ChevronRightIcon'
 
 interface QuestionnaireProps {
   questionnaire: QuestionnaireDTO
+  /** Whether the serie column is displayed. Default to `true`. */
+  showSerie?: boolean
+  /** Whether the stamp column is displayed. Default to `false`. */
+  showStamp?: boolean
 }
 
 /**
@@ -16,9 +20,9 @@ interface QuestionnaireProps {
  */
 export default function QuestionnaireLine({
   questionnaire,
+  showSerie = true,
+  showStamp = false,
 }: Readonly<QuestionnaireProps>) {
-  const { t } = useTranslation()
-
   return (
     <Link
       className="table-row bg-default odd:bg-main *:p-4 cursor-pointer hover:bg-accent"
@@ -28,19 +32,16 @@ export default function QuestionnaireLine({
       <td>
         <div>{questionnaire.label}</div>
       </td>
-      <td>
-        <div>
-          <Tooltip title={questionnaire.serie?.label}>
-            {questionnaire.serie?.altLabel ? (
-              questionnaire.serie.altLabel
-            ) : questionnaire.serie?.label ? (
-              t('questionnaires.notAvailable')
-            ) : (
-              <em>{t('questionnaires.toBeFilled')}</em>
-            )}
-          </Tooltip>
-        </div>
-      </td>
+      {showSerie ? (
+        <td>
+          <SerieCell questionnaire={questionnaire} />
+        </td>
+      ) : null}
+      {showStamp ? (
+        <td>
+          <div>{questionnaire.owner}</div>
+        </td>
+      ) : null}
       <td>
         <div>
           {new Date(questionnaire.lastUpdatedDate).toLocaleDateString()}
@@ -50,5 +51,25 @@ export default function QuestionnaireLine({
         <ChevronRightIcon />
       </td>
     </Link>
+  )
+}
+
+function SerieCell({
+  questionnaire,
+}: Readonly<{ questionnaire: QuestionnaireDTO }>) {
+  const { t } = useTranslation()
+
+  return (
+    <div>
+      <Tooltip title={questionnaire.serie?.label}>
+        {questionnaire.serie?.altLabel ? (
+          questionnaire.serie.altLabel
+        ) : questionnaire.serie?.label ? (
+          t('questionnaires.notAvailable')
+        ) : (
+          <em>{t('questionnaires.toBeFilled')}</em>
+        )}
+      </Tooltip>
+    </div>
   )
 }

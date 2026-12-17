@@ -7,6 +7,7 @@ import details from './details.json'
 import error from './error.json'
 import filter from './filter.json'
 import history from './history.json'
+import home from './home.json'
 import loop from './loop.json'
 import multimode from './multimode.json'
 import nomenclatures from './nomenclatures.json'
@@ -28,6 +29,7 @@ export const translation = {
   error,
   filter,
   history,
+  home,
   loop,
   multimode,
   nomenclatures,

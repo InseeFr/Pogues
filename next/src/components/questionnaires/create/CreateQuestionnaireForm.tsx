@@ -103,7 +103,7 @@ export default function CreateQuestionnaireForm({
   return (
     <Form
       onSubmit={handleSubmit(onSubmit)}
-      onCancel={() => cancel({ to: '/questionnaires' })}
+      onCancel={() => cancel({ to: '/questionnaires/stamp' })}
       isDirty={isDirty}
       isValid={isValid}
       isSubmitted={isSubmitted}

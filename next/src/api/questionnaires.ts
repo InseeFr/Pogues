@@ -10,18 +10,18 @@ import { computeQuestionnaire } from './utils/questionnaires'
 
 export const questionnairesKeys = {
   all: ['questionnaires'] as const,
-  allByStampOrSerie: (stamp: string, serieId?: string) =>
+  allByStampOrSerie: (stamp?: string, serieId?: string) =>
     [...questionnairesKeys.all, { stamp, serieId }] as const,
   detail: (id: string) => [...questionnairesKeys.all, 'detail', id] as const,
   permission: (id: string) => [...questionnairesKeys.all, id, 'permission'],
 }
 
 /**
- * Used to retrieve questionnaires associated to a stamp.
+ * Used to retrieve questionnaires associated to a stamp and/or a serie.
  *
- * @see {@link getQuestionnaires}
+ * @see {@link getQuestionnairesByStampOrSeries}
  */
-export const questionnairesQueryOptions = (stamp: string, serieId?: string) =>
+export const questionnairesQueryOptions = (stamp?: string, serieId?: string) =>
   queryOptions({
     queryKey: questionnairesKeys.allByStampOrSerie(stamp, serieId),
     queryFn: () => getQuestionnairesByStampOrSeries(stamp, serieId),

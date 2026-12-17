@@ -2,9 +2,9 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 
 import {
   FAKE_STAMP,
+  type MockQuestionnaire,
   findQuestionnaire,
   store,
-  type MockQuestionnaire,
 } from './store.ts'
 
 type MockResult = { status: number; body?: unknown }
@@ -58,17 +58,24 @@ export async function handleMockApi(
     pathname.startsWith('/persistence/') ||
     pathname.startsWith('/metadata/') ||
     pathname.startsWith('/agencies') ||
-    pathname.startsWith('/questionnaires/')
+    pathname.startsWith('/questionnaires/') ||
+    pathname.startsWith('/users/')
   if (!isApi) return null
 
   let params: Record<string, string> | null
 
-  if ((params = match(method, pathname, 'GET /persistence/questionnaires/stamps'))) {
+  if (
+    (params = match(method, pathname, 'GET /persistence/questionnaires/stamps'))
+  ) {
     return { status: 200, body: store.stamps }
   }
 
   if (
-    (params = match(method, pathname, 'GET /persistence/questionnaires/search/meta'))
+    (params = match(
+      method,
+      pathname,
+      'GET /persistence/questionnaires/search/meta',
+    ))
   ) {
     const owner = searchParams.get('owner') ?? FAKE_STAMP
     return {
@@ -77,9 +84,13 @@ export async function handleMockApi(
     }
   }
 
-  if ((params = match(method, pathname, 'GET /persistence/questionnaire/:id'))) {
+  if (
+    (params = match(method, pathname, 'GET /persistence/questionnaire/:id'))
+  ) {
     const q = findQuestionnaire(params.id!)
-    return q ? { status: 200, body: q } : { status: 404, body: { error: 'not found' } }
+    return q
+      ? { status: 200, body: q }
+      : { status: 404, body: { error: 'not found' } }
   }
 
   if ((params = match(method, pathname, 'POST /persistence/questionnaires'))) {
@@ -110,7 +121,9 @@ export async function handleMockApi(
     return { status: 201, body: created }
   }
 
-  if ((params = match(method, pathname, 'PUT /persistence/questionnaire/:id'))) {
+  if (
+    (params = match(method, pathname, 'PUT /persistence/questionnaire/:id'))
+  ) {
     const body = (await parseJson(req)) as MockQuestionnaire
     const idx = store.questionnaires.findIndex((q) => q.id === params!.id)
     if (idx === -1) return { status: 404, body: { error: 'not found' } }
@@ -207,8 +220,12 @@ export async function handleMockApi(
     ))
   ) {
     const body = (await parseJson(req)) as { id?: string }
-    const list = store.variables[params.id!] ?? (store.variables[params.id!] = [])
-    const variable = { ...body, id: body.id || `var-${crypto.randomUUID().slice(0, 8)}` }
+    const list =
+      store.variables[params.id!] ?? (store.variables[params.id!] = [])
+    const variable = {
+      ...body,
+      id: body.id || `var-${crypto.randomUUID().slice(0, 8)}`,
+    }
     list.push(variable)
     return { status: 201, body: variable }
   }
@@ -221,7 +238,9 @@ export async function handleMockApi(
     ))
   ) {
     const list = store.variables[params.id!] ?? []
-    store.variables[params.id!] = list.filter((v) => (v as { id: string }).id !== params!.variableId)
+    store.variables[params.id!] = list.filter(
+      (v) => (v as { id: string }).id !== params!.variableId,
+    )
     return { status: 204 }
   }
 
@@ -253,8 +272,11 @@ export async function handleMockApi(
     ))
   ) {
     const body = await parseJson(req)
-    const list = store.codesLists[params.id!] ?? (store.codesLists[params.id!] = [])
-    const idx = list.findIndex((c) => (c as { id: string }).id === params!.codesListId)
+    const list =
+      store.codesLists[params.id!] ?? (store.codesLists[params.id!] = [])
+    const idx = list.findIndex(
+      (c) => (c as { id: string }).id === params!.codesListId,
+    )
     if (idx >= 0) list[idx] = body
     else list.push(body)
     return { status: 201, body }
@@ -295,7 +317,11 @@ export async function handleMockApi(
   }
 
   if (
-    (params = match(method, pathname, 'POST /persistence/questionnaire/restore/:versionId'))
+    (params = match(
+      method,
+      pathname,
+      'POST /persistence/questionnaire/restore/:versionId',
+    ))
   ) {
     return { status: 200, body: { status: 'ok' } }
   }
@@ -389,6 +415,10 @@ export async function handleMockApi(
   }
 
   if ((params = match(method, pathname, 'GET /metadata/series'))) {
+    return { status: 200, body: store.series }
+  }
+
+  if ((params = match(method, pathname, 'GET /users/me/series'))) {
     return { status: 200, body: store.series }
   }
 

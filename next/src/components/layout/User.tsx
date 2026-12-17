@@ -5,6 +5,7 @@ import Menu from '@/components/ui/Menu'
 import LogoutIcon from '@/components/ui/icons/LogoutIcon'
 import { User as UserType } from '@/hooks/useUser'
 import { useOidc } from '@/lib/auth/oidc'
+import { computeUserInitials } from '@/utils/user'
 
 interface UserProps {
   user?: UserType
@@ -14,10 +15,7 @@ interface UserProps {
 export default function User({ user }: Readonly<UserProps>) {
   const { t } = useTranslation()
   const { isUserLoggedIn, logout = () => {} } = useOidc()
-  const initials =
-    user?.givenName && user?.familyName
-      ? `${user.givenName.charAt(0).toUpperCase()}${user.familyName.charAt(0).toUpperCase()}`
-      : ''
+  const initials = computeUserInitials(user)
 
   function onLogout() {
     logout({

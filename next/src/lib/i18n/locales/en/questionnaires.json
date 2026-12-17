@@ -5,5 +5,9 @@
   "series": "Serie (short name)",
   "notAvailable": "Not available",
   "toBeFilled": "To be filled",
-  "title": "Questionnaires"
+  "title": "Questionnaires",
+  "serie": "Serie",
+  "selectSerie": "Select a serie",
+  "noSerieSelected": "Select a serie to display its questionnaires.",
+  "bySerieTitle": "Questionnaires by serie"
 }

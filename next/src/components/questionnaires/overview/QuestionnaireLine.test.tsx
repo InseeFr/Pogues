@@ -54,6 +54,30 @@ describe('QuestionnaireLine', () => {
     expect(getByText('Not available')).toBeInTheDocument()
   })
 
+  it('displays the stamp instead of the serie when asked', async () => {
+    const { getByText, queryByText } = await renderWithRouter(
+      <QuestionnaireLine
+        showSerie={false}
+        showStamp
+        questionnaire={{
+          id: 'my-id',
+          label: 'My questionnaire',
+          lastUpdatedDate: '2023-02-01T00:00:00.000Z',
+          owner: 'my-owner',
+          serie: {
+            id: 'my-serie-id',
+            uri: 'my-serie-uri',
+            label: 'My serie label',
+            altLabel: 'My serie alt label',
+          },
+        }}
+      />,
+    )
+
+    expect(getByText('my-owner')).toBeInTheDocument()
+    expect(queryByText('My serie alt label')).toBeNull()
+  })
+
   it('displays a fallback when the series is missing', async () => {
     const { getByText } = await renderWithRouter(
       <QuestionnaireLine

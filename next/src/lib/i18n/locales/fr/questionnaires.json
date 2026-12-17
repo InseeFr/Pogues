@@ -5,5 +5,9 @@
   "series": "Série",
   "notAvailable": "Non disponible",
   "toBeFilled": "À renseigner",
-  "title": "Questionnaires"
+  "title": "Questionnaires",
+  "serie": "Série",
+  "selectSerie": "Sélectionner une série",
+  "noSerieSelected": "Sélectionnez une série pour afficher ses questionnaires.",
+  "bySerieTitle": "Questionnaires par série"
 }

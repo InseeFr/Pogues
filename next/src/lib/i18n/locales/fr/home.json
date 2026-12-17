@@ -1,0 +1,8 @@
+{
+  "myStamp": "Mon timbre",
+  "mySeries": "Mes séries",
+  "noStamp": "Vous n'êtes habilité à aucun timbre",
+  "noSerie": "Vous n'êtes habilité à aucune série",
+  "title": "Accueil",
+  "welcome": "Bienvenue {{name}}"
+}

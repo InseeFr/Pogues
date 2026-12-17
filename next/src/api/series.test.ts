@@ -1,6 +1,6 @@
 import nock from 'nock'
 
-import { getSerieById, getSeries } from './series'
+import { getSerieById, getSeries, getUserSeries } from './series'
 
 vi.mock('@/lib/auth/oidc')
 
@@ -21,6 +21,21 @@ it('Get series works', async () => {
   nock('https://mock-api').get('/metadata/series').reply(200, series)
 
   const res = await getSeries()
+  expect(res).toEqual(series)
+})
+
+it('Get user series works', async () => {
+  const series = [
+    {
+      id: 'serie1',
+      urn: 'ur1',
+      label: 'label1',
+    },
+  ]
+
+  nock('https://mock-api').get('/users/me/series').reply(200, series)
+
+  const res = await getUserSeries()
   expect(res).toEqual(series)
 })
 

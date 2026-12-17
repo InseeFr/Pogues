@@ -76,6 +76,16 @@ it('Get questionnaires by stamp or series works', async () => {
   expect(res).toEqual(questionnaires)
 })
 
+it('Get questionnaires by serie only does not send the owner', async () => {
+  nock('https://mock-api')
+    .get('/questionnaires')
+    .query((query) => query.serieId === 'serie-id' && !('owner' in query))
+    .reply(200, [])
+
+  const res = await getQuestionnairesByStampOrSeries(undefined, 'serie-id')
+  expect(res).toEqual([])
+})
+
 it('Get questionnaire works', async () => {
   nock('https://mock-api')
     .get('/persistence/questionnaire/id')

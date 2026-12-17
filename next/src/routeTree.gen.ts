@@ -8,6 +8,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as LayoutAccessibilityRouteImport } from './routes/_layout/accessibility'
 import { Route as LayoutContactUsRouteImport } from './routes/_layout/contactUs'
+import { Route as LayoutHomeIndexRouteImport } from './routes/_layout/home/index'
+import { Route as LayoutHomeRouteRouteImport } from './routes/_layout/home/route'
 import { Route as LayoutLoginRouteImport } from './routes/_layout/login'
 import { Route as LayoutQuestionnaireQuestionnaireIdLayoutQRouteImport } from './routes/_layout/questionnaire.$questionnaireId/_layout-q'
 import { Route as LayoutQuestionnaireQuestionnaireIdLayoutQLegacyLayoutRouteImport } from './routes/_layout/questionnaire.$questionnaireId/_layout-q/_legacy-layout'
@@ -60,6 +62,8 @@ import { Route as LayoutQuestionnaireQuestionnaireIdRouteRouteImport } from './r
 import { Route as LayoutQuestionnairesIndexRouteImport } from './routes/_layout/questionnaires/index'
 import { Route as LayoutQuestionnairesNewRouteImport } from './routes/_layout/questionnaires/new'
 import { Route as LayoutQuestionnairesRouteRouteImport } from './routes/_layout/questionnaires/route'
+import { Route as LayoutQuestionnairesSerieRouteImport } from './routes/_layout/questionnaires/serie'
+import { Route as LayoutQuestionnairesStampRouteImport } from './routes/_layout/questionnaires/stamp'
 import { Route as IndexRouteImport } from './routes/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -81,6 +85,11 @@ const LayoutContactUsRoute = LayoutContactUsRouteImport.update({
   path: '/contactUs',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutHomeRouteRoute = LayoutHomeRouteRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutLoginRoute = LayoutLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -92,6 +101,11 @@ const LayoutQuestionnairesRouteRoute =
     path: '/questionnaires',
     getParentRoute: () => LayoutRoute,
   } as any)
+const LayoutHomeIndexRoute = LayoutHomeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LayoutHomeRouteRoute,
+} as any)
 const LayoutQuestionnaireQuestionnaireIdRouteRoute =
   LayoutQuestionnaireQuestionnaireIdRouteRouteImport.update({
     id: '/questionnaire/$questionnaireId',
@@ -109,6 +123,18 @@ const LayoutQuestionnairesNewRoute = LayoutQuestionnairesNewRouteImport.update({
   path: '/new',
   getParentRoute: () => LayoutQuestionnairesRouteRoute,
 } as any)
+const LayoutQuestionnairesSerieRoute =
+  LayoutQuestionnairesSerieRouteImport.update({
+    id: '/serie',
+    path: '/serie',
+    getParentRoute: () => LayoutQuestionnairesRouteRoute,
+  } as any)
+const LayoutQuestionnairesStampRoute =
+  LayoutQuestionnairesStampRouteImport.update({
+    id: '/stamp',
+    path: '/stamp',
+    getParentRoute: () => LayoutQuestionnairesRouteRoute,
+  } as any)
 const LayoutQuestionnaireQuestionnaireIdLayoutQRoute =
   LayoutQuestionnaireQuestionnaireIdLayoutQRouteImport.update({
     id: '/_layout-q',
@@ -467,12 +493,16 @@ const LayoutQuestionnaireQuestionnaireIdLayoutQVersionVersionIdLoopsLoopLoopIdRo
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/home': typeof LayoutHomeRouteRouteWithChildren
   '/questionnaires': typeof LayoutQuestionnairesRouteRouteWithChildren
   '/accessibility': typeof LayoutAccessibilityRoute
   '/contactUs': typeof LayoutContactUsRoute
   '/login': typeof LayoutLoginRoute
   '/questionnaire/$questionnaireId': typeof LayoutQuestionnaireQuestionnaireIdRouteRouteWithChildren
   '/questionnaires/new': typeof LayoutQuestionnairesNewRoute
+  '/questionnaires/serie': typeof LayoutQuestionnairesSerieRoute
+  '/questionnaires/stamp': typeof LayoutQuestionnairesStampRoute
+  '/home/': typeof LayoutHomeIndexRoute
   '/questionnaires/': typeof LayoutQuestionnairesIndexRoute
   '/questionnaire/$questionnaireId/articulation': typeof LayoutQuestionnaireQuestionnaireIdLayoutQArticulationRouteRouteWithChildren
   '/questionnaire/$questionnaireId/codes-lists': typeof LayoutQuestionnaireQuestionnaireIdLayoutQCodesListsRouteRouteWithChildren
@@ -527,6 +557,9 @@ export interface FileRoutesByTo {
   '/login': typeof LayoutLoginRoute
   '/questionnaire/$questionnaireId': typeof LayoutQuestionnaireQuestionnaireIdLayoutQLegacyLayoutIndexRoute
   '/questionnaires/new': typeof LayoutQuestionnairesNewRoute
+  '/questionnaires/serie': typeof LayoutQuestionnairesSerieRoute
+  '/questionnaires/stamp': typeof LayoutQuestionnairesStampRoute
+  '/home': typeof LayoutHomeIndexRoute
   '/questionnaires': typeof LayoutQuestionnairesIndexRoute
   '/questionnaire/$questionnaireId/loops': typeof LayoutQuestionnaireQuestionnaireIdLayoutQLoopsRouteRouteWithChildren
   '/questionnaire/$questionnaireId/versions': typeof LayoutQuestionnaireQuestionnaireIdLayoutQVersionsRoute
@@ -568,12 +601,16 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_layout': typeof LayoutRouteWithChildren
+  '/_layout/home': typeof LayoutHomeRouteRouteWithChildren
   '/_layout/questionnaires': typeof LayoutQuestionnairesRouteRouteWithChildren
   '/_layout/accessibility': typeof LayoutAccessibilityRoute
   '/_layout/contactUs': typeof LayoutContactUsRoute
   '/_layout/login': typeof LayoutLoginRoute
   '/_layout/questionnaire/$questionnaireId': typeof LayoutQuestionnaireQuestionnaireIdRouteRouteWithChildren
   '/_layout/questionnaires/new': typeof LayoutQuestionnairesNewRoute
+  '/_layout/questionnaires/serie': typeof LayoutQuestionnairesSerieRoute
+  '/_layout/questionnaires/stamp': typeof LayoutQuestionnairesStampRoute
+  '/_layout/home/': typeof LayoutHomeIndexRoute
   '/_layout/questionnaires/': typeof LayoutQuestionnairesIndexRoute
   '/_layout/questionnaire/$questionnaireId/_layout-q': typeof LayoutQuestionnaireQuestionnaireIdLayoutQRouteWithChildren
   '/_layout/questionnaire/$questionnaireId/_layout-q/articulation': typeof LayoutQuestionnaireQuestionnaireIdLayoutQArticulationRouteRouteWithChildren
@@ -627,12 +664,16 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/home'
     | '/questionnaires'
     | '/accessibility'
     | '/contactUs'
     | '/login'
     | '/questionnaire/$questionnaireId'
     | '/questionnaires/new'
+    | '/questionnaires/serie'
+    | '/questionnaires/stamp'
+    | '/home/'
     | '/questionnaires/'
     | '/questionnaire/$questionnaireId/articulation'
     | '/questionnaire/$questionnaireId/codes-lists'
@@ -687,6 +728,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/questionnaire/$questionnaireId'
     | '/questionnaires/new'
+    | '/questionnaires/serie'
+    | '/questionnaires/stamp'
+    | '/home'
     | '/questionnaires'
     | '/questionnaire/$questionnaireId/loops'
     | '/questionnaire/$questionnaireId/versions'
@@ -727,12 +771,16 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_layout'
+    | '/_layout/home'
     | '/_layout/questionnaires'
     | '/_layout/accessibility'
     | '/_layout/contactUs'
     | '/_layout/login'
     | '/_layout/questionnaire/$questionnaireId'
     | '/_layout/questionnaires/new'
+    | '/_layout/questionnaires/serie'
+    | '/_layout/questionnaires/stamp'
+    | '/_layout/home/'
     | '/_layout/questionnaires/'
     | '/_layout/questionnaire/$questionnaireId/_layout-q'
     | '/_layout/questionnaire/$questionnaireId/_layout-q/articulation'
@@ -818,6 +866,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutContactUsRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/home': {
+      id: '/_layout/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof LayoutHomeRouteRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/login': {
       id: '/_layout/login'
       path: '/login'
@@ -831,6 +886,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/questionnaires'
       preLoaderRoute: typeof LayoutQuestionnairesRouteRouteImport
       parentRoute: typeof LayoutRoute
+    }
+    '/_layout/home/': {
+      id: '/_layout/home/'
+      path: '/'
+      fullPath: '/home/'
+      preLoaderRoute: typeof LayoutHomeIndexRouteImport
+      parentRoute: typeof LayoutHomeRouteRoute
     }
     '/_layout/questionnaire/$questionnaireId': {
       id: '/_layout/questionnaire/$questionnaireId'
@@ -851,6 +913,20 @@ declare module '@tanstack/react-router' {
       path: '/new'
       fullPath: '/questionnaires/new'
       preLoaderRoute: typeof LayoutQuestionnairesNewRouteImport
+      parentRoute: typeof LayoutQuestionnairesRouteRoute
+    }
+    '/_layout/questionnaires/serie': {
+      id: '/_layout/questionnaires/serie'
+      path: '/serie'
+      fullPath: '/questionnaires/serie'
+      preLoaderRoute: typeof LayoutQuestionnairesSerieRouteImport
+      parentRoute: typeof LayoutQuestionnairesRouteRoute
+    }
+    '/_layout/questionnaires/stamp': {
+      id: '/_layout/questionnaires/stamp'
+      path: '/stamp'
+      fullPath: '/questionnaires/stamp'
+      preLoaderRoute: typeof LayoutQuestionnairesStampRouteImport
       parentRoute: typeof LayoutQuestionnairesRouteRoute
     }
     '/_layout/questionnaire/$questionnaireId/_layout-q': {
@@ -1185,14 +1261,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface LayoutHomeRouteRouteChildren {
+  LayoutHomeIndexRoute: typeof LayoutHomeIndexRoute
+}
+
+const LayoutHomeRouteRouteChildren: LayoutHomeRouteRouteChildren = {
+  LayoutHomeIndexRoute: LayoutHomeIndexRoute,
+}
+
+const LayoutHomeRouteRouteWithChildren = LayoutHomeRouteRoute._addFileChildren(
+  LayoutHomeRouteRouteChildren,
+)
+
 interface LayoutQuestionnairesRouteRouteChildren {
   LayoutQuestionnairesNewRoute: typeof LayoutQuestionnairesNewRoute
+  LayoutQuestionnairesSerieRoute: typeof LayoutQuestionnairesSerieRoute
+  LayoutQuestionnairesStampRoute: typeof LayoutQuestionnairesStampRoute
   LayoutQuestionnairesIndexRoute: typeof LayoutQuestionnairesIndexRoute
 }
 
 const LayoutQuestionnairesRouteRouteChildren: LayoutQuestionnairesRouteRouteChildren =
   {
     LayoutQuestionnairesNewRoute: LayoutQuestionnairesNewRoute,
+    LayoutQuestionnairesSerieRoute: LayoutQuestionnairesSerieRoute,
+    LayoutQuestionnairesStampRoute: LayoutQuestionnairesStampRoute,
     LayoutQuestionnairesIndexRoute: LayoutQuestionnairesIndexRoute,
   }
 
@@ -1511,6 +1603,7 @@ const LayoutQuestionnaireQuestionnaireIdRouteRouteWithChildren =
   )
 
 interface LayoutRouteChildren {
+  LayoutHomeRouteRoute: typeof LayoutHomeRouteRouteWithChildren
   LayoutQuestionnairesRouteRoute: typeof LayoutQuestionnairesRouteRouteWithChildren
   LayoutAccessibilityRoute: typeof LayoutAccessibilityRoute
   LayoutContactUsRoute: typeof LayoutContactUsRoute
@@ -1519,6 +1612,7 @@ interface LayoutRouteChildren {
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
+  LayoutHomeRouteRoute: LayoutHomeRouteRouteWithChildren,
   LayoutQuestionnairesRouteRoute: LayoutQuestionnairesRouteRouteWithChildren,
   LayoutAccessibilityRoute: LayoutAccessibilityRoute,
   LayoutContactUsRoute: LayoutContactUsRoute,
