@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
-import { seriesQueryOptions } from '@/api/series'
+import { userSeriesQueryOptions } from '@/api/series'
 import { stampsQueryOptions } from '@/api/stamps'
 import ContentHeader from '@/components/layout/ContentHeader'
 import ContentMain from '@/components/layout/ContentMain'
@@ -13,8 +13,8 @@ export const Route = createFileRoute('/_layout/questionnaires/new')({
   beforeLoad: async () => loginLoader(),
   loader: async ({ context: { t, user, queryClient } }) => {
     const [series, stamps] = await Promise.all([
-      queryClient.fetchQuery(seriesQueryOptions()),
-      queryClient.fetchQuery(stampsQueryOptions()),
+      queryClient.query(userSeriesQueryOptions()),
+      queryClient.query(stampsQueryOptions()),
     ])
 
     return {

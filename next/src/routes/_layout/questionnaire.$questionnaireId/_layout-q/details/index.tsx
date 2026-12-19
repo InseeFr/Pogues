@@ -3,14 +3,12 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useContext } from 'react'
 
 import { questionnaireDetailsQueryOptions } from '@/api/questionnaireDetails'
-import { seriesQueryOptions } from '@/api/series'
+import { userSeriesQueryOptions } from '@/api/series'
 import { stampsQueryOptions } from '@/api/stamps'
 import ErrorComponent from '@/components/layout/ErrorComponent'
 import EditQuestionnaireDetails from '@/components/questionnaires/editDetails/EditQuestionnaireDetails'
 import DetailsOverviewLayout from '@/components/questionnaires/editDetails/EditQuestionnaireDetailsLayout'
 import { QuestionnairePermissionContext } from '@/context/QuestionnairePermissionContext.ts'
-
-//import { agencyQueryOptions } from '@/api/agency'
 
 export const Route = createFileRoute(
   '/_layout/questionnaire/$questionnaireId/_layout-q/details/',
@@ -22,17 +20,16 @@ export const Route = createFileRoute(
     </CustomLayout>
   ),
   loader: async ({ params: { questionnaireId }, context: { queryClient } }) => {
-    const series = await queryClient.fetchQuery(seriesQueryOptions())
-    //const agencies = await queryClient.fetchQuery(agencyQueryOptions())
-    const questionnaireDetails = await queryClient.fetchQuery(
+    // user series only
+    const series = await queryClient.query(userSeriesQueryOptions())
+    const questionnaireDetails = await queryClient.query(
       questionnaireDetailsQueryOptions(questionnaireId),
     )
-    const stamps = await queryClient.fetchQuery(stampsQueryOptions())
+    const stamps = await queryClient.query(stampsQueryOptions())
     return {
       series,
       questionnaireDetails,
       stamps,
-      //agencies
     }
   },
 })

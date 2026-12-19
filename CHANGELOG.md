@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.19.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.19.0) - 2026-12-18
+
+### Changed
+
+- When creating a questionnaire or editing its detail page, the serie list now displays only the user series instead of all series.
+
 ## [3.18.0](https://gitlab.insee.fr/filiere-enquete/concevoir-traiter/applications/concevoir/conception-questionnaires-ui/-/releases/3.18.0) - 2026-12-16
 
 ### Added
